@@ -1,7 +1,7 @@
 {
   "name": "siliconwat.org landing drawings",
   "short_name": "demo.siliconwat.org",
-  "description": "Drawings of the siliconwat.org landing: Silica Wats, a glass rest house with a kitchen and a food garden beside a village wat. A design: none is built yet. English and Khmer.",
+  "description": "Drawings of the siliconwat.org landing: Silica Wats, rest areas for those who walk, with a kitchen and a food garden, tended by B-Monk caretakers. A design: none is built yet. English and Khmer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

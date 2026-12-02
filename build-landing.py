@@ -4,13 +4,14 @@
     python3 build-boards.py && python3 build-landing.py      # then measure, both again, index, wall (see README)
 
 The spec is private; these drawings follow it. The scene is DRAWN here in flat SVG as a stand-in for the 3D scene of
-phase 3: one Silica Wat drawn as a glass sala (an open-sided rest house) with its kitchen, food garden and pond, BESIDE a
-village wat that stays the center of the picture; the garden at work with B-Monk caretakers and visitors; many such
-places across an imagined landscape, each with the same light and footpaths between them; the same village at first light.
+phase 3: one Silica Wat drawn as a REST AREA standing on its own by a walking path (founder 2026-12-01 ~21:00): a glass
+sala (open-sided, deep eaves) with its kitchen, food garden and pond; the garden at work with B-Monk caretakers and walkers;
+many rest areas along the paths of an imagined world, each with the same light; the same rest area at first light.
 A design: none of it is built. The landscape is imagined: no real map, no real place.
 
 A Silicon Wat surface: no B-Emblem and no heart, and not an H3 surface, so no not-a-chartered-bank footer. No robed figure
-is drawn anywhere, and the B-Monk is pale clay, never orange or ochre: it is a machine and must never read as a monk in robes.
+is drawn anywhere. The B-Monk is a stone-gray clay jar in its OWN indigo work apron (founder 2026-12-01: never a robe, never a
+cloth over one shoulder, never saffron, orange, ochre, maroon or white): a machine that must never read as a monk.
 No Buddha image is drawn. Every board's rendered text is checked against everything build-boards.py refuses, plus what this
 page must never say (BARRED below), plus any patterns in barred.local.txt, a file kept on this machine only (gitignored),
 for words that may not appear in a public file at all. The Khmer is OURS and UNREVIEWED; every Khmer board says so.
@@ -28,8 +29,9 @@ PAGE = "landing"
 BARRED = B.BARRED + [r"food floor", r"\bhunger", r"\bhungry\b", r"homeless", r"\bpoor\b", r"\bpoverty\b", r"developing",
                      r"food insecur", r"drawn after angkor", r"mirror\w* (of )?angkor",
                      r"\bserver\b",
-                     r"\bclients?\b", r"\brobed?s?\b", r"saffron", r"\bhub\b", r"\bfood bank\b",
-                     r"\d[\d,]*\s+(silica wats|wats|salas)\b"]
+                     r"\bclients?\b", r"\brobed\b", r"\b(in|wears?|wearing|dressed in|clothed in) (an? |the |their |its )?(\w+ )?robes?\b", r"saffron", r"\bhub\b", r"\bfood bank\b",
+                     r"\d[\d,]*\s+(silica wats|wats|salas)\b",
+                     r"village wat", r"beside (a|the|its own) (living )?wat"]
 _LOCAL = os.path.join(HERE, "barred.local.txt")
 if os.path.exists(_LOCAL):
     BARRED += [l.strip() for l in io.open(_LOCAL, encoding="utf-8") if l.strip() and not l.startswith("#")]
@@ -81,43 +83,8 @@ def tree(x, y, s, color="@LEAF@", trunk="@PALM@"):
                n(x), n(y - 36 * s), n(15 * s), n(12 * s), color))
 
 
-# ── the village wat, in its own materials (never glass): plinth, whitewashed walls, a two-tier roof, finials ─────────
-def wat(cx, base, s=1.0, door_light=True, day=False):
-    wall = "@WALL@" if day else "@WALL_DIM@"
-    roof, roof2 = "@ROOF@", "@ROOF_2@"
-    p = []
-    p.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (n(cx - 84 * s), n(base - 12 * s), n(168 * s), n(12 * s), wall))
-    p.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (n(cx - 64 * s), n(base - 64 * s), n(128 * s), n(52 * s), wall))
-    for dx in (-44, -26, 26, 44):  # windows
-        p.append('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>'
-                 % (n(cx + (dx - 4) * s), n(base - 50 * s), n(8 * s), n(16 * s), n(1 * s), "@LIGHT@" if door_light and not day else "@NIGHT_2@"))
-    p.append('<path d="M%s %sv%sq%s %s %s 0v%sz" fill="%s"/>'
-             % (n(cx - 10 * s), n(base - 12 * s), n(-26 * s), n(10 * s), n(-12 * s), n(20 * s), n(26 * s), "@LIGHT@" if door_light and not day else "@NIGHT_2@"))
-    p.append('<path d="M%s %sL%s %sL%s %sL%s %sz" fill="%s"/>'
-             % (n(cx - 82 * s), n(base - 62 * s), n(cx + 82 * s), n(base - 62 * s), n(cx + 58 * s), n(base - 92 * s), n(cx - 58 * s), n(base - 92 * s), roof))
-    p.append('<path d="M%s %sL%s %sL%s %sz" fill="%s"/>' % (n(cx - 54 * s), n(base - 90 * s), n(cx + 54 * s), n(base - 90 * s), n(cx), n(base - 146 * s), roof2))
-    p.append('<path d="M%s %sL%s %sL%s %s" fill="none" stroke="@TRIM@" stroke-width="%s" stroke-linejoin="round"/>'
-             % (n(cx - 40 * s), n(base - 92 * s), n(cx), n(base - 134 * s), n(cx + 40 * s), n(base - 92 * s), n(1.6 * s)))
-    # the finials (chofa) at the ridge and the eave ends: small upturned hooks
-    for fx, fy in ((cx, base - 146 * s), (cx - 54 * s, base - 90 * s), (cx + 54 * s, base - 90 * s), (cx - 82 * s, base - 62 * s), (cx + 82 * s, base - 62 * s)):
-        d = -1 if fx < cx else 1
-        p.append('<path d="M%s %sq%s %s %s %s" fill="none" stroke="@TRIM@" stroke-width="%s" stroke-linecap="round"/>'
-                 % (n(fx), n(fy), n(d * 3 * s), n(-6 * s), n(d * 7 * s), n(-8 * s), n(1.8 * s)))
-    return "<g>%s</g>" % "".join(p)
-
-
-def chedi(cx, base, s=1.0, day=False):
-    """A small whitewashed stupa, as most village wats have one."""
-    c = "@WALL@" if day else "@WALL_DIM@"
-    return ('<g fill="%s"><rect x="%s" y="%s" width="%s" height="%s"/><path d="M%s %sQ%s %s %s %sQ%s %s %s %sz"/>'
-            '<path d="M%s %sL%s %sL%s %sz"/></g>'
-            % (c, n(cx - 12 * s), n(base - 8 * s), n(24 * s), n(8 * s),
-               n(cx - 10 * s), n(base - 8 * s), n(cx - 11 * s), n(base - 26 * s), n(cx), n(base - 30 * s), n(cx + 11 * s), n(base - 26 * s), n(cx + 10 * s), n(base - 8 * s),
-               n(cx - 3 * s), n(base - 29 * s), n(cx), n(base - 58 * s), n(cx + 3 * s), n(base - 29 * s)))
-
-
 # ── the glass sala: an OPEN-SIDED rest house under deep eaves (climate: never a sealed glass box), lit from inside ─────
-def sala(cx, base, s=1.0, lit=1.0, kitchen=True, day=False):
+def sala(cx, base, s=1.0, lit=1.0, kitchen=True, day=False, hammocks=False):
     p = []
     if lit > 0:
         p.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="@LIGHT@" opacity="%s" filter="url(#soft)"/>'
@@ -127,6 +94,11 @@ def sala(cx, base, s=1.0, lit=1.0, kitchen=True, day=False):
     for i in range(6):
         x = cx - 42 * s + i * 16.8 * s
         p.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (n(x - 1.1 * s), n(base - 50 * s), n(2.2 * s), n(42 * s), post))
+    if hammocks:  # what says REST at a glance: hammocks slung between the posts, as at a roadside rest stop
+        for i, cloth in ((0, "@CLOTH_1@"), (3, "@CLOTH_2@")):
+            x0, x1 = cx - 42 * s + i * 16.8 * s, cx - 42 * s + (i + 1) * 16.8 * s
+            p.append('<path d="M%s %sQ%s %s %s %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round"/>'
+                     % (n(x0), n(base - 34 * s), n((x0 + x1) / 2), n(base - 18 * s), n(x1), n(base - 34 * s), cloth, n(3.2 * s)))
     if lit > 0:  # the lamps under the eaves: the same light at every sala
         for i in (1, 3, 5):
             x = cx - 42 * s + (i - 0.5) * 16.8 * s
@@ -187,9 +159,14 @@ def bmonk(x, y, s=1.0, pose="walk", lit=True):
          '<path d="M%s %sQ%s %s %s %sQ%s %s %s %sz" fill="%s" stroke="%s" stroke-width="%s"/>'
          % (n(x - 7.5 * s), n(y - 32 * s), n(x - 7 * s), n(y - 38 * s), n(x), n(y - 38.5 * s), n(x + 7 * s), n(y - 38 * s), n(x + 7.5 * s), n(y - 32 * s), c, e, n(0.9 * s)),
          '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>' % (n(x - 1.6 * s), n(y - 42 * s), n(3.2 * s), n(4 * s), n(1.2 * s), e)]
-    p.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (n(x), n(y - 19 * s), n(3.4 * s), e))                  # the lamp's window
+    p.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (n(x), n(y - 25 * s), n(3.2 * s), e))                  # the lamp's window
     if lit:
-        p.append('<circle cx="%s" cy="%s" r="%s" fill="@LIGHT@" filter="url(#glow)"/>' % (n(x), n(y - 19 * s), n(2.4 * s)))
+        p.append('<circle cx="%s" cy="%s" r="%s" fill="@LIGHT@" filter="url(#glow)"/>' % (n(x), n(y - 25 * s), n(2.2 * s)))
+    # its own uniform (founder 2026-12-01): a work apron at the WAIST in indigo, tied at the sides; ⛔ never over a shoulder
+    p.append('<path d="M%s %sL%s %sL%s %sQ%s %s %s %sz" fill="@APRON@" stroke="@APRON_EDGE@" stroke-width="%s"/>'
+             % (n(x - 9.5 * s), n(y - 20 * s), n(x + 9.5 * s), n(y - 20 * s), n(x + 8 * s), n(y - 10 * s), n(x), n(y - 8.6 * s), n(x - 8 * s), n(y - 10 * s), n(0.7 * s)))
+    p.append('<path d="M%s %sh%s" stroke="@APRON_EDGE@" stroke-width="%s" stroke-linecap="round"/>' % (n(x - 12 * s), n(y - 20 * s), n(24 * s), n(1.3 * s)))
+    p.append('<path d="M%s %sh%s" stroke="@APRON_EDGE@" stroke-width="%s" opacity=".7"/>' % (n(x - 4 * s), n(y - 15 * s), n(8 * s), n(0.6 * s)))  # a pocket
     arm = 'stroke="%s" stroke-width="%s" stroke-linecap="round" fill="none"' % (e, n(2.2 * s))
     if pose == "carry":  # a basket of greens held in front
         p.append('<path d="M%s %sq%s %s %s %s" %s/><path d="M%s %sq%s %s %s %s" %s/>'
@@ -226,33 +203,40 @@ def person(x, y, s=1.0, cloth="@CLOTH_1@", skin="@SKIN_1@", hair="@HAIR@", bun=F
     return "<g>%s%s%s</g>" % (body, head, top)
 
 
+def walker(x, y, s=1.0, cloth="@CLOTH_2@", skin="@SKIN_1@", hair="@HAIR@", bun=False, face=1):
+    """Someone who walks from place to place: a pack on the back and a stick. A drawn figure, never a real person."""
+    p = ['<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="@PACK@"/>' % (n(x - face * 9 * s - 3 * s), n(y - 33 * s), n(7 * s), n(13 * s), n(2 * s))]
+    p.append(person(x, y, s, cloth, skin, hair, bun))
+    p.append('<path d="M%s %sL%s %s" stroke="@PATH@" stroke-width="%s" stroke-linecap="round"/>' % (n(x + face * 9 * s), n(y - 30 * s), n(x + face * 11 * s), n(y + 1 * s), n(1.4 * s)))
+    return "<g>%s</g>" % "".join(p)
+
+
 def ground_band(w, y, h, c):
     return '<rect x="0" y="%s" width="%s" height="%s" fill="%s"/>' % (n(y), n(w), n(h), c)
 
 
-# ── step 1: dusk in a village, the wat at the center, the glass sala beside it ─────────────────────────────────────
-def village_svg(w=390, h=560, label=""):
+# ── step 1: dusk on a walking path: ONE rest area standing on its own (founder 2026-12-01 ~21:00: never beside a wat) ──
+def restarea_svg(w=390, h=560, label=""):
     r = rng(11)
-    hz = h * 0.66
+    hz = h * 0.6
     p = [defs(), '<rect width="%s" height="%s" fill="url(#sky)"/>' % (w, n(hz)), stars(r, w, hz * 0.5, 26),
-         '<path d="M0 %s Q%s %s %s %s T%s %s V%s H0z" fill="@GROUND_2@"/>' % (n(hz - 14), n(w * 0.25), n(hz - 34), n(w * 0.5), n(hz - 18), n(w), n(hz - 22), n(h)),
+         '<path d="M0 %s Q%s %s %s %s T%s %s V%s H0z" fill="@GROUND_2@"/>' % (n(hz - 30), n(w * 0.3), n(hz - 70), n(w * 0.55), n(hz - 34), n(w), n(hz - 46), n(h)),
+         '<path d="M0 %s Q%s %s %s %s T%s %s V%s H0z" fill="@GROUND@" opacity=".8"/>' % (n(hz - 6), n(w * 0.35), n(hz - 22), n(w * 0.6), n(hz - 8), n(w), n(hz - 12), n(h)),
          ground_band(w, hz, h - hz, "@GROUND@")]
-    p += [palm(18, hz + 4, 1.25), palm(372, hz + 2, 1.1), tree(48, hz + 2, 1.1), tree(344, hz + 4, 0.9)]
-    p.append(chedi(78, hz + 2, 0.9))
-    p.append(wat(w * 0.5, hz + 4, 0.92))                  # the CENTER of the frame: the village wat as it stands
-    p.append(tree(w * 0.92, hz + 14, 0.75, "@LEAF@"))
-    p.append(sala(w * 0.79, hz + 22, 0.52))               # beside it, smaller and to one side
-    p.append(beds(w * 0.62, hz + 40, 9, 3, 0.95, r))
-    # the walk from the wat's door toward the viewer, and a branch to the sala: one ground, shared
-    p.append('<path d="M%s %sL%s %sL%s %sL%s %sz" fill="@PATH@" opacity=".22"/>' % (n(w * 0.47), n(hz + 4), n(w * 0.53), n(hz + 4), n(w * 0.66), n(h), n(w * 0.34), n(h)))
-    p.append('<path d="M%s %sQ%s %s %s %s" fill="none" stroke="@PATH@" stroke-width="3" opacity=".22"/>' % (n(w * 0.53), n(hz + 26), n(w * 0.64), n(hz + 30), n(w * 0.76), n(hz + 24)))
-    p.append(pond(w * 0.26, hz + 70, 54, 13, 1.1))
-    for x0, y0, k in ((24, h - 40, 1.3), (70, h - 22, 1.0), (330, h - 30, 1.2), (372, h - 56, 0.9)):  # low shrubs in front
+    # the walking path: from the viewer, past the rest area, on over the hill
+    p.append('<path d="M%s %sQ%s %s %s %sQ%s %s %s %s" fill="none" stroke="@PATH@" stroke-width="26" stroke-linecap="round" opacity=".2"/>'
+             % (n(w * 0.32), n(h + 10), n(w * 0.36), n(hz + 90), n(w * 0.46), n(hz + 40), n(w * 0.56), n(hz + 6), n(w * 0.2), n(hz - 24)))
+    p.append('<path d="M%s %sQ%s %s %s %s" fill="none" stroke="@PATH@" stroke-width="1.6" stroke-dasharray="3 4" opacity=".5"/>'
+             % (n(w * 0.2), n(hz - 24), n(w * 0.1), n(hz - 34), n(-4), n(hz - 30)))
+    p += [palm(26, hz - 8, 1.0), tree(w * 0.86, hz + 6, 1.15), tree(w * 0.26, hz + 4, 1.0, "@LEAF_2@"), palm(w - 14, hz + 4, 1.2)]
+    p.append(sala(w * 0.6, hz + 34, 0.95, hammocks=True))                 # the rest area: open-sided, deep eaves, lit from inside
+    p.append(beds(w * 0.6, hz + 70, 11, 3, 1.0, r))
+    p.append(pond(w * 0.2, hz + 66, 50, 12, 1.1))
+    p.append(bmonk(w * 0.82, hz + 104, 0.62, "carry"))
+    p.append(walker(w * 0.38, hz + 128, 0.9, "@CLOTH_1@", "@SKIN_2@", face=1))
+    for x0, y0, k in ((24, h - 34, 1.3), (90, h - 18, 1.0), (330, h - 26, 1.2)):  # low shrubs in front
         p.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="@GROUND_2@"/>' % (n(x0), n(y0), n(22 * k), n(10 * k)))
     p.append(palm(8, h - 10, 2.4))
-    p.append('<path d="M%s %sQ%s %s %s %s" fill="none" stroke="@PATH@" stroke-width="2" stroke-dasharray="3 4" opacity=".55"/>'
-             % (n(w * 0.79), n(hz + 30), n(w * 0.9), n(hz + 90), n(w + 4), n(hz + 120)))
-    p.append(bmonk(w * 0.70, hz + 70, 0.5, "carry"))
     return '<svg class="scene" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, label, "".join(p))
 
 
@@ -290,9 +274,8 @@ def garden_svg(w=390, h=520, label=""):
     # the open gate on the left edge, a family coming in
     p.append('<rect x="4" y="306" width="5" height="40" fill="@WALL_DIM@"/><rect x="40" y="306" width="5" height="40" fill="@WALL_DIM@"/>'
              '<path d="M0 306h50" stroke="@WALL_DIM@" stroke-width="3"/>')
-    p.append(person(24, 346, 0.95, "@CLOTH_1@", "@SKIN_1@"))
-    p.append(person(36, 346, 0.62, "@CLOTH_2@", "@SKIN_3@", bun=True))
-    p.append(person(364, 360, 1.05, "@CLOTH_3@", "@SKIN_3@", bun=True))
+    p.append(walker(26, 346, 0.95, "@CLOTH_2@", "@SKIN_1@", face=1))
+    p.append(walker(362, 360, 1.05, "@CLOTH_3@", "@SKIN_3@", bun=True, face=-1))
     return '<svg class="scene" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, label, "".join(p))
 
 
@@ -308,7 +291,9 @@ def many_svg(w=390, h=520, label=""):
     p = [defs(), '<rect width="%s" height="200" fill="url(#sky)"/>' % w, stars(r, w, 150, 40),
          '<path d="M0 196 Q60 160 120 186 T240 170 T390 182 V%s H0z" fill="@GROUND_2@"/>' % h,          # far hills
          '<path d="M0 268 Q90 244 170 262 T390 252 V%s H0z" fill="@GROUND@" opacity=".7"/>' % h,
-         '<path d="M0 350 Q110 330 220 352 T390 340 V%s H0z" fill="@GROUND@"/>' % h]
+         '<path d="M0 350 Q110 330 220 352 T390 340 V%s H0z" fill="@GROUND@"/>' % h,
+         '<path d="M250 %s Q300 %s 330 %s T390 %s V%s H250z" fill="@SEA@" opacity=".9"/>' % (h, h - 40, h - 46, h - 70, h),   # a coast
+         '<path d="M262 %s Q300 %s 330 %s T390 %s" fill="none" stroke="@GLASS_EDGE@" stroke-width=".8" opacity=".35"/>' % (h - 6, h - 40, h - 48, h - 72)]
     for i in range(7):  # fields in strips on the middle ground
         p.append('<path d="M%s %sl%s %s" stroke="@GROUND_2@" stroke-width="1.2" opacity=".8"/>' % (n(10 + i * 56), n(360 + (i % 3) * 8), n(46), n(-6)))
     for a, b in PATHS:
@@ -323,10 +308,10 @@ def many_svg(w=390, h=520, label=""):
                      '<rect x="%s" y="%s" width="%s" height="%s" fill="@LIGHT@" opacity=".7"/>'
                      % (n(hx), n(hy - 14 * hs), n(16 * hs), n(14 * hs), n(hx - 2 * hs), n(hy - 14 * hs), n(10 * hs), n(-8 * hs), n(10 * hs), n(8 * hs),
                         n(hx + 6 * hs), n(hy - 9 * hs), n(4 * hs), n(4 * hs)))
-    for x, y, s in SITES:  # every place the same: a small wat, its sala, the same light
-        p.append(wat(x - 10 * s * 2.2, y, s * 0.55, door_light=True))
-        p.append(sala(x + 26 * s, y + 4 * s, s * 0.6, lit=1.0, kitchen=False))
-        p.append(tree(x - 52 * s, y + 2, s * 0.8))
+    for x, y, s in SITES:  # every place the same: a rest area, its garden, the same light (⛔ no wat beside any)
+        p.append(tree(x - 34 * s, y + 2, s * 0.8))
+        p.append(sala(x, y, s * 0.75, lit=1.0, kitchen=False))
+        p.append(beds(x - 18 * s, y + 10 * s, 5, 1, s * 0.9, r))
     for x, y in ((14, 330), (378, 318), (200, 336)):
         p.append(palm(x, y, 0.7))
     return '<svg class="scene" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, label, "".join(p))
@@ -342,13 +327,13 @@ def dawn_svg(w=390, h=360, label=""):
          '<path d="M0 %s Q%s %s %s %s T%s %s V%s H0z" fill="@LEAF@" opacity=".55"/>' % (n(hz - 8), n(w * 0.3), n(hz - 26), n(w * 0.55), n(hz - 10), n(w), n(hz - 16), n(h)),
          ground_band(w, hz, h - hz, "@LEAF@")]
     p += [palm(20, hz + 2, 1.1, "@LEAF@"), tree(356, hz + 4, 0.9, "@LEAF_2@", "@LEAF@")]
-    p.append(wat(w * 0.42, hz + 4, 0.7, door_light=False, day=True))
-    p.append(sala(w * 0.76, hz + 16, 0.42, lit=0.18, day=True))
-    p.append(beds(w * 0.52, hz + 34, 11, 3, 0.9, r, day=True))
+    p.append(sala(w * 0.5, hz + 26, 0.8, lit=0.18, day=True, hammocks=True))
+    p.append(beds(w * 0.56, hz + 46, 11, 3, 0.9, r, day=True))
     p.append(pond(w * 0.18, hz + 54, 44, 10, 1.0, day=True))
     p.append('<path d="M%s %sQ%s %s %s %s" fill="none" stroke="@PATH@" stroke-width="2.4" stroke-dasharray="3 4"/>'
              % (n(w * 0.76), n(hz + 24), n(w * 0.7), n(hz + 80), n(w * 0.5), n(h + 4)))
-    p.append(bmonk(w * 0.66, hz + 92, 0.8, "carry", lit=False))
+    p.append(bmonk(w * 0.72, hz + 96, 0.8, "carry", lit=False))
+    p.append(walker(w * 0.56, hz + 124, 0.85, "@CLOTH_1@", "@SKIN_1@", face=-1))
     for bx, by in ((120, 52), (138, 46), (156, 56)):  # birds
         p.append('<path d="M%s %sq4 -4 8 0q4 -4 8 0" fill="none" stroke="#6b5a55" stroke-width="1.3" stroke-linecap="round"/>' % (bx, by))
     return '<svg class="scene" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, label, "".join(p))
@@ -366,7 +351,7 @@ def spot(kind):
     elif kind == "bmonk":
         body = ('<path d="M19 38Q12 34 13 27Q13 21 19 20L29 20Q35 21 35 27Q36 34 29 38z" %s/><path d="M18 20h12" %s/>'
                 '<path d="M16 19Q16 12 24 12Q32 12 32 19" %s/><path d="M24 12v-4M22 8h4M20 38v5M28 38v5" %s/>'
-                '<circle cx="24" cy="29" r="2.6" fill="var(--accent)" stroke="none"/>' % (a, a, a, a))
+                '<path d="M15 30h18M17 30l1 7h12l1-7" %s/><circle cx="24" cy="25" r="2.4" fill="var(--accent)" stroke="none"/>' % (a, a, a, a, a))
     else:
         body = ('<rect x="10" y="5" width="28" height="38" rx="3" %s/><path d="M15 13h18M15 19h18M15 25h13" %s/>'
                 '<path d="M15 33h8" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>' % (a, a))
@@ -386,25 +371,25 @@ def header(t, km):
 COPY = {
     "drawn": ("[ a drawing of the 3D scene ]", "[ គំនូរនៃទិដ្ឋភាព 3D ]"),
     "scroll": ("Scroll", "រំកិលចុះក្រោម"),
-    "lab1": ("Dusk in a village: the wat at the center, and beside it a small open sala of glass with a kitchen, a food garden and a pond",
-             "ពេលល្ងាចក្នុងភូមិមួយ៖ វត្តនៅកណ្តាល ហើយនៅក្បែរវា មានសាលាកញ្ចក់តូចមួយ បើកចំហ មានផ្ទះបាយ សួនដំណាំ និងស្រះមួយ"),
-    "cap1a": ("Silica Wats ℠: a glass rest house, a kitchen and a food garden, beside a village wat.",
-              "Silica Wats ℠៖ សាលាសម្រាកកញ្ចក់ ផ្ទះបាយ និងសួនដំណាំ នៅក្បែរវត្តក្នុងភូមិ។"),
+    "lab1": ("Dusk on a walking path: a small open sala of glass, lit from inside, with a kitchen, a food garden, a pond and shade trees, and a walker arriving",
+             "ពេលល្ងាចលើផ្លូវដើរមួយ៖ សាលាកញ្ចក់តូចមួយ បើកចំហ មានពន្លឺនៅខាងក្នុង មានផ្ទះបាយ សួនដំណាំ ស្រះ និងដើមឈើម្លប់ ហើយមានអ្នកដើរម្នាក់កំពុងមកដល់"),
+    "cap1a": ("Silica Wats ℠: rest areas for those who walk, with a kitchen and a food garden.",
+              "Silica Wats ℠៖ កន្លែងសម្រាកសម្រាប់អ្នកដើរ មានផ្ទះបាយ និងសួនដំណាំ។"),
     "cap1b": ("A design: none is built yet.", "នេះជាការរចនាប៉ុណ្ណោះ៖ មិនទាន់មានមួយណាត្រូវបានសាងសង់នៅឡើយទេ។"),
-    "lab2": ("Under the sala's deep eaves: the kitchen, the garden beds, B-Monk caretakers at work, and visitors at the open gate",
-             "នៅក្រោមចំណាំងដ៏វែងរបស់សាលា៖ ផ្ទះបាយ រងដំណាំ អ្នកថែទាំ B-Monk កំពុងធ្វើការ និងភ្ញៀវនៅមាត់ទ្វារដែលបើកចំហ"),
+    "lab2": ("Under the sala's deep eaves: the kitchen, the garden beds, B-Monk caretakers at work in their aprons, and walkers with packs at the open gate",
+             "នៅក្រោមចំណាំងដ៏វែងរបស់សាលា៖ ផ្ទះបាយ រងដំណាំ អ្នកថែទាំ B-Monk ក្នុងសំលៀកបំពាក់ធ្វើការ និងអ្នកដើរដែលស្ពាយកាបូប នៅមាត់ទ្វារដែលបើកចំហ"),
     "cap2a": ("Food grown here would be cooked here and given to anyone who comes, on the same terms for everyone.",
               "អាហារដែលដាំនៅទីនេះ នឹងត្រូវចម្អិននៅទីនេះ ហើយចែកជូនអ្នកណាក៏ដោយដែលមកដល់ ដោយលក្ខខណ្ឌដូចគ្នាសម្រាប់មនុស្សគ្រប់គ្នា។"),
     "cap2b": ("B-Monk™ caretakers would tend the garden and the kitchen: machines, never ordained, never monks of the Sangha.",
               "អ្នកថែទាំ B-Monk™ នឹងថែសួន និងផ្ទះបាយ៖ ពួកវាជាម៉ាស៊ីន មិនដែលបួស ហើយមិនមែនជាព្រះសង្ឃឡើយ។"),
-    "lab3": ("An imagined landscape at night: villages, towns and a hillside, each wat with its sala and the same light, footpaths between them",
-             "ទេសភាពស្រមៃនៅពេលយប់៖ ភូមិ ទីប្រជុំជន និងជម្រាលភ្នំ វត្តនីមួយៗមានសាលារបស់ខ្លួន និងពន្លឺដូចគ្នា មានផ្លូវដើរតភ្ជាប់គ្នា"),
-    "cap3a": ("Each would stand beside a wat, govern itself, and keep the same light.",
-              "នីមួយៗ នឹងនៅក្បែរវត្តមួយ គ្រប់គ្រងខ្លួនឯង ហើយរក្សាពន្លឺដូចគ្នា។"),
+    "lab3": ("An imagined world at night: plains, hills, towns and a coast, rest areas along the footpaths, each with the same light",
+             "ពិភពស្រមៃនៅពេលយប់៖ វាលទំនាប ភ្នំ ទីប្រជុំជន និងឆ្នេរសមុទ្រ មានកន្លែងសម្រាកនៅតាមផ្លូវដើរ ហើយនីមួយៗមានពន្លឺដូចគ្នា"),
+    "cap3a": ("Each would govern itself and keep the same light.",
+              "នីមួយៗ នឹងគ្រប់គ្រងខ្លួនឯង ហើយរក្សាពន្លឺដូចគ្នា។"),
     "cap3b": ("The walks between them would make a path.", "ការដើរពីកន្លែងមួយទៅកន្លែងមួយ នឹងក្លាយជាផ្លូវមួយ។"),
     "work": ("What a Silica Wat would be", "អ្វីដែល Silica Wat មួយនឹងក្លាយជា"),
-    "lab4": ("The same village at first light: the sala's lamps fade as the sun comes up over the gardens",
-             "ភូមិដដែលនៅពេលព្រឹកព្រលឹម៖ ចង្កៀងនៃសាលាស្រអាប់ទៅវិញ នៅពេលព្រះអាទិត្យរះលើសួនដំណាំ"),
+    "lab4": ("The same rest area at first light: its lamps fade as the sun comes up over the garden, and a walker sets out",
+             "កន្លែងសម្រាកដដែលនៅពេលព្រឹកព្រលឹម៖ ចង្កៀងស្រអាប់ទៅវិញ នៅពេលព្រះអាទិត្យរះលើសួនដំណាំ ហើយអ្នកដើរម្នាក់ចេញដំណើរ"),
     "cap4a": ("Come and see.", "សូមមកមើលចុះ។"),
     # ⛔ never "this one is the Sangha's": no Sangha has blessed or owns any of this; the Three Jewels row says where you are
     "cap4b": ("Silicon Wat ℠ keeps one site for each of the Buddha, the Dharma and the Sangha.",
@@ -426,10 +411,10 @@ DRAWN = COPY["drawn"]
 
 CARDS = [
     ("sala", ("The sala", "សាលា"),
-     ("A rest house in the old sense: shelter, food and a welcome for the stranger, as the rest houses on Angkor's old roads "
-      "once gave. Offered beside a living wat, never in its place.",
-      "សាលាសម្រាកតាមន័យចាស់៖ ជម្រក អាហារ និងការស្វាគមន៍អ្នកដំណើរ ដូចសាលាសម្រាក នៅតាមផ្លូវបុរាណនៃសម័យអង្គរ ធ្លាប់ផ្តល់ជូន។ "
-      "ផ្តល់ជូននៅក្បែរវត្តដែលកំពុងរស់រវើក មិនដែលនៅជំនួសវត្តឡើយ។"),
+     ("A rest house in the old sense: shelter, food and a welcome for whoever walks, as the rest houses on Angkor's old roads "
+      "once gave. Rest areas on the walking paths of the world, for monks who walk from place to place and for lay pilgrims.",
+      "សាលាសម្រាកតាមន័យចាស់៖ ជម្រក អាហារ និងការស្វាគមន៍អ្នកណាក៏ដោយដែលដើរកាត់ ដូចសាលាសម្រាក នៅតាមផ្លូវបុរាណនៃសម័យអង្គរ ធ្លាប់ផ្តល់ជូន។ "
+      "កន្លែងសម្រាកនៅតាមផ្លូវដើរទូទាំងពិភពលោក សម្រាប់ព្រះសង្ឃដែលនិមន្តពីកន្លែងមួយទៅកន្លែងមួយ និងសម្រាប់អ្នកធម្មយាត្រា។"),
      ("A design", "ការរចនា")),
     ("garden", ("The food garden", "សួនដំណាំ"),
      ("Grown on the spot, cooked in the kitchen, given to anyone at the gate, thanked after. What a garden cannot yet grow would be bought in; "
@@ -438,10 +423,11 @@ CARDS = [
       "តែអាហារមិនដែលលក់ឡើយ។ អ្នកណាដែលចង់ដាំអាហារនៅផ្ទះ អាចរៀននៅទីនេះ។"),
      ("A design", "ការរចនា")),
     ("bmonk", ("B-Monk™ caretakers", "អ្នកថែទាំ B-Monk™"),
-     ("Machines that would tend the garden, the kitchen and the rooms. They are not ordained and take no part in any rite; the "
-      "living Sangha keeps every rite. A Silica Wat would house, feed and support human monks.",
-      "ម៉ាស៊ីនដែលនឹងថែសួន ផ្ទះបាយ និងបន្ទប់។ ពួកវាមិនបានបួស ហើយមិនចូលរួមក្នុងពិធីណាមួយឡើយ៖ ពិធីទាំងអស់ នៅជាកិច្ចរបស់ព្រះសង្ឃ។ "
-      "Silica Wat មួយនឹងផ្តល់ទីស្នាក់នៅ ចង្ហាន់ និងការគាំទ្រដល់ព្រះសង្ឃជាមនុស្ស។"),
+     ("Machines that would tend the garden, the kitchen and the rooms, in their own work aprons, never a robe. They are not "
+      "ordained and take no part in any rite; the living Sangha keeps every rite. A Silica Wat would welcome and feed the monks "
+      "who walk, and give them a place to rest.",
+      "ម៉ាស៊ីនដែលនឹងថែសួន ផ្ទះបាយ និងបន្ទប់ ក្នុងសំលៀកបំពាក់ធ្វើការរបស់ខ្លួន មិនដែលស្លៀកស្បង់ចីវរឡើយ។ ពួកវាមិនបានបួស ហើយមិនចូលរួមក្នុងពិធីណាមួយឡើយ៖ ពិធីទាំងអស់ នៅជាកិច្ចរបស់ព្រះសង្ឃ។ "
+      "Silica Wat មួយ នឹងស្វាគមន៍ ប្រគេនចង្ហាន់ និងផ្តល់កន្លែងសម្រាកដល់ព្រះសង្ឃដែលនិមន្តតាមផ្លូវ។"),
      ("A design · none built", "ការរចនា · មិនទាន់សាងសង់")),
     ("today", ("What exists today", "អ្វីដែលមានថ្ងៃនេះ"),
      ("None is built. What exists is the design, written down and free for anyone to read. Anyone may come, and no one is asked "
@@ -469,7 +455,7 @@ def lab(t, key):
 
 def L1(t, km):
     return ('<div class="hero">%s%s<p class="cap1">%s</p><p class="cap2">%s</p><span class="drawn">%s</span><span class="cue">%s ↓</span></div>'
-            % (header(t, km), village_svg(label=lab(t, "lab1")), t(*COPY["cap1a"]), t(*COPY["cap1b"]), t(*DRAWN), t(*COPY["scroll"])))
+            % (header(t, km), restarea_svg(label=lab(t, "lab1")), t(*COPY["cap1a"]), t(*COPY["cap1b"]), t(*DRAWN), t(*COPY["scroll"])))
 
 
 def L2(t, km):
@@ -497,10 +483,10 @@ def L4(t, km, dark=False):
 
 def D1(t, km):
     return ('<div class="hero">%s<div class="split"><div><p class="cap1">%s</p><p class="cap2">%s</p><span class="drawn">%s</span></div>%s</div></div>'
-            % (header(t, km), t(*COPY["cap1a"]), t(*COPY["cap1b"]), t(*DRAWN), village_svg(label=lab(t, "lab1"))))
+            % (header(t, km), t(*COPY["cap1a"]), t(*COPY["cap1b"]), t(*DRAWN), restarea_svg(label=lab(t, "lab1"))))
 
 
-SCREENS = [("1", "One sala beside a village wat", L1), ("2", "The garden and the kitchen", L2),
+SCREENS = [("1", "One rest area at dusk", L1), ("2", "The garden and the kitchen", L2),
            ("3", "Many lights, and what a Silica Wat would be", L3), ("4", "First light, the Three Jewels, the footer", L4)]
 
 
@@ -569,7 +555,7 @@ def main():
         boards.append({"file": f, "page": PAGE, "title": title, "w": w, "h": hh(f), "x": i * (W + 80), "y": 0 if lang == "en" else y_km})
     y3 = y_km + max([H] + [hh(f) for f, v in files.items() if v[4] == "km"]) + 160
     x = 0
-    for f, sid, render, title, dark, desk in (("LD1.html", "1", D1, "1 · One sala beside a village wat, English, desktop", False, True),
+    for f, sid, render, title, dark, desk in (("LD1.html", "1", D1, "1 · One rest area at dusk, English, desktop", False, True),
                                                ("L3Dark.html", "3", L3, "3 · Many lights and the cards, dark pass, English, phone", True, False),
                                                ("L4Dark.html", "4", L4, "4 · The Three Jewels and the footer, dark pass, English, phone", True, False)):
         io.open(os.path.join(HERE, f), "w", encoding="utf-8").write(stamp(page(sid, render, "en", dark=dark, desk=desk)))

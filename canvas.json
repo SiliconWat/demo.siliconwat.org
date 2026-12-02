@@ -9,7 +9,7 @@
   {
    "file": "L1.html",
    "page": "landing",
-   "title": "1 · One sala beside a village wat, English, phone",
+   "title": "1 · One rest area at dusk, English, phone",
    "w": 390,
    "h": 845,
    "x": 0,
@@ -18,11 +18,11 @@
   {
    "file": "L1Km.html",
    "page": "landing",
-   "title": "1 · One sala beside a village wat, Khmer, phone",
+   "title": "1 · One rest area at dusk, Khmer, phone",
    "w": 390,
    "h": 899,
    "x": 0,
-   "y": 2033
+   "y": 2046
   },
   {
    "file": "L2.html",
@@ -40,14 +40,14 @@
    "w": 390,
    "h": 865,
    "x": 470,
-   "y": 2033
+   "y": 2046
   },
   {
    "file": "L3.html",
    "page": "landing",
    "title": "3 · Many lights, and what a Silica Wat would be, English, phone",
    "w": 390,
-   "h": 1873,
+   "h": 1886,
    "x": 940,
    "y": 0
   },
@@ -56,9 +56,9 @@
    "page": "landing",
    "title": "3 · Many lights, and what a Silica Wat would be, Khmer, phone",
    "w": 390,
-   "h": 1949,
+   "h": 1996,
    "x": 940,
-   "y": 2033
+   "y": 2046
   },
   {
    "file": "L4.html",
@@ -76,25 +76,25 @@
    "w": 390,
    "h": 1040,
    "x": 1410,
-   "y": 2033
+   "y": 2046
   },
   {
    "file": "LD1.html",
    "page": "landing",
-   "title": "1 · One sala beside a village wat, English, desktop",
+   "title": "1 · One rest area at dusk, English, desktop",
    "w": 1280,
    "h": 800,
    "x": 0,
-   "y": 4142
+   "y": 4202
   },
   {
    "file": "L3Dark.html",
    "page": "landing",
    "title": "3 · Many lights and the cards, dark pass, English, phone",
    "w": 390,
-   "h": 1873,
+   "h": 1886,
    "x": 1360,
-   "y": 4142
+   "y": 4202
   },
   {
    "file": "L4Dark.html",
@@ -103,7 +103,7 @@
    "w": 390,
    "h": 978,
    "x": 1830,
-   "y": 4142
+   "y": 4202
   }
  ],
  "annotations": [],

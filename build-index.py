@@ -32,18 +32,18 @@ page = """<!doctype html>
 <meta property="og:url" content="https://demo.siliconwat.org/">
 <meta property="og:site_name" content="demo.siliconwat.org: drawings">
 <meta property="og:title" content="demo.siliconwat.org: drawings">
-<meta property="og:description" content="A glass rest house with a kitchen and a food garden, beside a village wat. Drawings of a design: none is built yet. English and Khmer.">
+<meta property="og:description" content="Rest areas for those who walk, with a kitchen and a food garden. Drawings of a design: none is built yet. English and Khmer.">
 <meta property="og:image" content="https://demo.siliconwat.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A drawing at dusk: a village wat at the center, and beside it a small open sala of glass, lit from inside, with a food garden.">
+<meta property="og:image:alt" content="A drawing at dusk: a rest area on a walking path, a small open sala of glass lit from inside, with hammocks and a food garden.">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="description" content="Drawings of the siliconwat.org landing: Silica Wats, a glass rest house with a kitchen and a food garden beside a village wat, tended by B-Monk caretakers. A design: none is built yet. English and Khmer.">
+<meta name="description" content="Drawings of the siliconwat.org landing: Silica Wats, rest areas for those who walk, with a kitchen and a food garden, tended by B-Monk caretakers. A design: none is built yet. English and Khmer.">
 <meta name="twitter:title" content="demo.siliconwat.org: drawings">
-<meta name="twitter:description" content="A glass rest house with a kitchen and a food garden, beside a village wat. Drawings of a design: none is built yet. English and Khmer.">
+<meta name="twitter:description" content="Rest areas for those who walk, with a kitchen and a food garden. Drawings of a design: none is built yet. English and Khmer.">
 <meta name="twitter:image" content="https://demo.siliconwat.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="@ACCENT@">
@@ -70,7 +70,7 @@ small{display:block;margin-top:2rem;color:var(--dim)}</style>
 <main>
 <div class="top"><button type="button" class="share" id="share" aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></div>
 <h1>demo.siliconwat.org: drawings</h1>
-<p><b>siliconwat.org, the landing.</b> One Silica Wat<span style="font-size:.6em;vertical-align:.55em;line-height:0">&#8480;</span> drawn as a glass sala, an open-sided rest house, with its kitchen, food garden and pond, beside a village wat that stays the center of the picture. B-Monk caretakers tend the garden: machines, never ordained. A design: none is built yet. Four steps of one scroll (one sala at dusk, the garden and the kitchen, many lights across an imagined landscape, first light), each on a phone in English and Khmer, one on a computer, and a dark pass. Drawn flat here; the page itself will be 3D.</p>
+<p><b>siliconwat.org, the landing.</b> Silica Wats<span style="font-size:.6em;vertical-align:.55em;line-height:0">&#8480;</span> are drawn as rest areas on the walking paths of the world, each standing on its own: a glass sala, an open-sided rest house, with its kitchen, food garden and pond, for monks and lay pilgrims who walk. B-Monk caretakers tend the garden in their own work aprons: machines, never ordained, never in a robe. A design: none is built yet. Four steps of one scroll (one rest area at dusk, the garden and the kitchen, many lights across an imagined world, first light), each on a phone in English and Khmer, one on a computer, and a dark pass. Drawn flat here; the page itself will be 3D.</p>
 <p>The icon is a placeholder: Silicon Wat's own mark is not settled. The landscape is imagined: no real place is drawn.</p>
 <a class="start" href="wall.html"><b>Every screen</b><br>Every drawing on one wall. Drag to pan, pinch to zoom, tap a screen to open it.</a>
 %s

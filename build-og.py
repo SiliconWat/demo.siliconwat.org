@@ -51,12 +51,12 @@ SHELL = """<!doctype html><html><head><meta charset="utf-8">
 
 import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location("landing", os.path.join(HERE, "build-landing.py")); _L = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_L)
-_SCENE = _L.fill(_L.village_svg(label="A village wat at dusk, and beside it a small open sala of glass with a food garden")).replace(
+_SCENE = _L.fill(_L.restarea_svg(label="A rest area at dusk on a walking path: a small open sala of glass, lit from inside, with a food garden")).replace(
     'class="scene"', 'style="position:absolute;right:0;top:0;height:630px;width:auto"')
 
 CARDS = {
     "og.png": '<div class="inner" style="max-width:640px"><h1 style="font-size:72px">siliconwat.org</h1>'
-              '<p style="max-width:21ch">Silica Wats <span style="font-size:.55em;vertical-align:.7em">&#8480;</span>: a glass rest house, a kitchen and a food garden, beside a village wat. '
+              '<p style="max-width:21ch">Silica Wats <span style="font-size:.55em;vertical-align:.7em">&#8480;</span>: rest areas for those who walk, with a kitchen and a food garden. '
               'A design: none is built yet.</p></div>' + _SCENE,
 }
 

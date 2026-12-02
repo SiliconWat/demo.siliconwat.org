@@ -39,7 +39,7 @@ for name, px, pad in (("favicon-96x96.png", 96, 0), ("apple-touch-icon.png", 180
 manifest = {
     "name": "siliconwat.org landing drawings",
     "short_name": "demo.siliconwat.org",
-    "description": "Drawings of the siliconwat.org landing: Silica Wats, a glass rest house with a kitchen and a food garden beside a village wat. A design: none is built yet. English and Khmer.",
+    "description": "Drawings of the siliconwat.org landing: Silica Wats, rest areas for those who walk, with a kitchen and a food garden, tended by B-Monk caretakers. A design: none is built yet. English and Khmer.",
     "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": BG, "theme_color": ACCENT,
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},

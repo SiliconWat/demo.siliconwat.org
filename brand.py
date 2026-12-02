@@ -22,7 +22,9 @@ SCENE = {"NIGHT": "#0e1a26", "NIGHT_2": "#1b2d3f", "GROUND": "#0a1410", "GROUND_
          "DUSK_INK": "#f6f1e4", "WALL": "#e6dcc8", "WALL_DIM": "#8f8676", "ROOF": "#6e3a30", "ROOF_2": "#8c4a3a", "TRIM": "#c9a24a",
          "LEAF": "#2e5a3a", "LEAF_2": "#4d8a55", "SOIL": "#4a3526", "POND": "#1a3247", "LOTUS": "#f0b6c6", "PATH": "#c8b48c",
          "CLAY": "#b9b0a1", "CLAY_EDGE": "#857c6e", "CLOTH_1": "#4f6d8a", "CLOTH_2": "#6f8f5e", "CLOTH_3": "#7d6b8f",
-         "SKIN_1": "#c68a62", "SKIN_2": "#8d5a3b", "SKIN_3": "#e2b48e", "HAIR": "#1c1612"}
+         "SKIN_1": "#c68a62", "SKIN_2": "#8d5a3b", "SKIN_3": "#e2b48e", "HAIR": "#1c1612",
+         # the B-Monk's work apron (founder 12/01: its own uniform, never a robe): the farmer's indigo, no body's seal color
+         "APRON": "#3a3d6e", "APRON_EDGE": "#262849", "PACK": "#6b5b45", "SEA": "#16304a"}
 PAPER, PRINT = "#f3ecdc", "#2a2420"   # board.base.css still names them (the shared frame); no board here draws a scan
 
 # The placeholder icon: a page with three printed lines, drawn in a 24-unit box. NOT a mark; Silicon Wat's own is unsettled.

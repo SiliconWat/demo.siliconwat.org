@@ -18,7 +18,7 @@ onload=()=>{const o={};for(const i of document.querySelectorAll('iframe'))o[i.da
 document.getElementById('out').textContent='H='+JSON.stringify(o)+'=H'}</script>"""
 io.open(os.path.join(HERE, "_measure.html"), "w", encoding="utf-8").write(probe)
 dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--virtual-time-budget=5000", "--dump-dom",
-                      "http://localhost:8334/_measure.html"], capture_output=True, text=True).stdout
+                      "http://127.0.0.1:8334/_measure.html"], capture_output=True, text=True).stdout
 os.remove(os.path.join(HERE, "_measure.html"))
 m = re.search(r"H=(\{.*?\})=H", dom)
 assert m, "measurement failed: no heights in the dumped DOM"

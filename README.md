@@ -2,7 +2,7 @@
 
 Drawings of the `siliconwat.org` landing.
 
-**The landing:** Silica Wats, drawn as one glass sala (an open-sided rest house) with its kitchen, food garden and pond, beside a village wat that stays the center of the picture. B-Monk caretakers tend the garden and the kitchen: machines, never ordained, never monks of the Sangha. A design: none is built yet. Four steps of one scroll (one sala at dusk, the garden and the kitchen, many lights across an imagined landscape, first light), each on a phone in English and Khmer, one on a computer, and a dark pass. Drawn flat here; the page itself will be 3D. The landscape is imagined: no real place is drawn.
+**The landing:** Silica Wats, drawn as rest areas on the walking paths of the world, each standing on its own (founder 2026-12-01): a glass sala (an open-sided rest house) with hammocks, its kitchen, food garden and pond, for monks and lay pilgrims who walk. B-Monk caretakers tend the garden and the kitchen in their own work aprons: machines, never ordained, never in a robe. A design: none is built yet. Four steps of one scroll (one rest area at dusk, the garden and the kitchen, many lights across an imagined world, first light), each on a phone in English and Khmer, one on a computer, and a dark pass. Drawn flat here; the page itself will be 3D. The landscape is imagined: no real place is drawn.
 
 **Front door:** <https://demo.siliconwat.org/> · **The wall** (every screen at once): <https://demo.siliconwat.org/wall.html>
 
@@ -23,7 +23,7 @@ node scripts/check-brand.mjs       # the vendored brand layer still matches bran
 
 ## What the drawings never show
 
-A robed figure of any kind · a B-Monk in a robe, or in saffron, orange or ochre (it is pale clay: an earthen lamp, a jar with its light inside) · a B-Monk seated in meditation, on a dais or before an altar, or haloed · a Buddha image · a sealed glass box (the sala is open-sided, under deep eaves, with shade trees) · a hub or a center among the many places · a real place or map · a real person. The village wat is drawn in its own materials, never in glass.
+A robed figure of any kind · a B-Monk in a robe, a cloth over one shoulder, or saffron, orange, ochre, maroon or white (it is a stone-gray clay jar, an earthen lamp with its light inside, in its own indigo work apron) · a B-Monk seated in meditation, on a dais or before an altar, or haloed · a Buddha image · a sealed glass box (the sala is open-sided, under deep eaves, with shade trees) · a village wat beside a rest area, or a shrine in one · a hub or a center among the many places · a real place or map · a real person. The village wat is drawn in its own materials, never in glass.
 
 ## What the build refuses
 
