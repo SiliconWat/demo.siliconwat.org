@@ -373,8 +373,8 @@ COPY = {
     "scroll": ("Scroll", "រំកិលចុះក្រោម"),
     "lab1": ("Dusk on a walking path: a small open sala of glass, lit from inside, with a kitchen, a food garden, a pond and shade trees, and a walker arriving",
              "ពេលល្ងាចលើផ្លូវដើរមួយ៖ សាលាកញ្ចក់តូចមួយ បើកចំហ មានពន្លឺនៅខាងក្នុង មានផ្ទះបាយ សួនដំណាំ ស្រះ និងដើមឈើម្លប់ ហើយមានអ្នកដើរម្នាក់កំពុងមកដល់"),
-    "cap1a": ("Silica Wats ℠: rest areas for those who walk, with a kitchen and a food garden.",
-              "Silica Wats ℠៖ កន្លែងសម្រាកសម្រាប់អ្នកដើរ មានផ្ទះបាយ និងសួនដំណាំ។"),
+    "cap1a": ("Silica Wats ℠ are rest areas for those who walk, with a kitchen and a food garden.",
+              "Silica Wats ℠ គឺជាកន្លែងសម្រាកសម្រាប់អ្នកដើរ មានផ្ទះបាយ និងសួនដំណាំ។"),
     "cap1b": ("A design: none is built yet.", "នេះជាការរចនាប៉ុណ្ណោះ៖ មិនទាន់មានមួយណាត្រូវបានសាងសង់នៅឡើយទេ។"),
     "lab2": ("Under the sala's deep eaves: the kitchen, the garden beds, B-Monk caretakers at work in their aprons, and walkers with packs at the open gate",
              "នៅក្រោមចំណាំងដ៏វែងរបស់សាលា៖ ផ្ទះបាយ រងដំណាំ អ្នកថែទាំ B-Monk ក្នុងសំលៀកបំពាក់ធ្វើការ និងអ្នកដើរដែលស្ពាយកាបូប នៅមាត់ទ្វារដែលបើកចំហ"),
@@ -392,8 +392,8 @@ COPY = {
              "កន្លែងសម្រាកដដែលនៅពេលព្រឹកព្រលឹម៖ ចង្កៀងស្រអាប់ទៅវិញ នៅពេលព្រះអាទិត្យរះលើសួនដំណាំ ហើយអ្នកដើរម្នាក់ចេញដំណើរ"),
     "cap4a": ("Come and see.", "សូមមកមើលចុះ។"),
     # ⛔ never "this one is the Sangha's": no Sangha has blessed or owns any of this; the Three Jewels row says where you are
-    "cap4b": ("Silicon Wat ℠ keeps one site for each of the Buddha, the Dharma and the Sangha.",
-              "Silicon Wat ℠ មានគេហទំព័រមួយ សម្រាប់ព្រះពុទ្ធ ព្រះធម៌ និងព្រះសង្ឃ នីមួយៗ។"),
+    "cap4b": ("Silicon Wat keeps one site for each of the Buddha, the Dharma and the Sangha.",
+              "Silicon Wat មានគេហទំព័រមួយ សម្រាប់ព្រះពុទ្ធ ព្រះធម៌ និងព្រះសង្ឃ នីមួយៗ។"),
     "jewels": ("The Three Jewels", "ត្រៃរតនៈ"),
     "about": ("About Silica Wats ℠", "អំពី Silica Wats ℠"),
     "operated": ("Operated by Thon Ly until Silicon Wat ℠ is a nonprofit · support@siliconwat.org",
@@ -503,8 +503,8 @@ def proto_cards():
     out = []
     for c in CARDS:
         kind, title, body, chip = c[:4]
-        # ⛔ the paper link stays inert until the food paper's new version is live (its rest-area section and Sig-8 repair)
-        go = '<span class="go">%s</span><span class="url">%s</span>' % (tt(*c[4]), c[5]) if len(c) > 4 else ""
+        # the food paper's v7 is live (2026-12-01: the rest-area §2.4 and the Sig-8 repair), so its one link is live too
+        go = '<a class="go" href="https://%s">%s</a><span class="url">%s</span>' % (c[5], tt(*c[4]), c[5]) if len(c) > 4 else ""
         out.append('<div class="card">%s<h3>%s</h3><p>%s</p><span class="chip">%s</span>%s</div>' % (spot(kind), tt(*title), tt(*body), tt(*chip), go))
     return "".join(out)
 

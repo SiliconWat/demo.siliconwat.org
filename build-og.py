@@ -61,7 +61,7 @@ CARDS = {
     "og-landing.png": '<div class="inner" style="max-width:600px"><h1 style="font-size:68px">siliconwat.org</h1>'
                       '<p style="max-width:20ch">Rest areas for those who walk. Scroll through it in 3D: a prototype, and none is built yet.</p></div>' + _DAWN,
     "og.png": '<div class="inner" style="max-width:640px"><h1 style="font-size:72px">siliconwat.org</h1>'
-              '<p style="max-width:21ch">Silica Wats <span style="font-size:.55em;vertical-align:.7em">&#8480;</span>: rest areas for those who walk, with a kitchen and a food garden. '
+              '<p style="max-width:21ch">Silica Wats <span style="font-size:.55em;vertical-align:.7em">&#8480;</span> are rest areas for those who walk, with a kitchen and a food garden. '
               'A design: none is built yet.</p></div>' + _SCENE,
 }
 

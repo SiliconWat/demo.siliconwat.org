@@ -52,9 +52,9 @@ function glowTexture(inner, outer) {
 }
 
 function start() {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", logarithmicDepthBuffer: true });
   const scene = new Scene();
-  const camera = new PerspectiveCamera(45, 1, 0.1, 6000);
+  const camera = new PerspectiveCamera(45, 1, 0.5, 6000);
   const bg = new Color(C.NIGHT), night = new Color(C.NIGHT), dawn = new Color(C.DAWN);
   scene.background = bg;
   const rnd = seeded(11);
@@ -77,7 +77,7 @@ function start() {
 
   // ── the ground: plains, low hills, a far ridge, a coast to the east ───────────────────────────────────────────────
   const ground = new Mesh(new PlaneGeometry(6000, 6000), M.ground); ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const sea = new Mesh(new PlaneGeometry(2600, 6000), M.sea); sea.rotation.x = -Math.PI / 2; sea.position.set(2400, 0.05, 0); scene.add(sea);
+  const sea = new Mesh(new PlaneGeometry(2600, 6000), M.sea); sea.rotation.x = -Math.PI / 2; sea.position.set(2400, 0.4, 0); scene.add(sea);
   const hills = new Group(); scene.add(hills);
   for (let i = 0; i < 14; i++) {
     const r = 120 + rnd() * 260, h = 18 + rnd() * 60;
@@ -183,11 +183,11 @@ function start() {
   }
   home.add(beds, plants);
   // the pond: lotus pads on the water, flowers rising from it
-  const pond = new Mesh(new CircleGeometry(4.5, 32), M.pond); pond.rotation.x = -Math.PI / 2; pond.scale.set(1.3, 1, 1); pond.position.set(-10, 0.04, 6); home.add(pond);
+  const pond = new Mesh(new CircleGeometry(4.5, 32), M.pond); pond.rotation.x = -Math.PI / 2; pond.scale.set(1.3, 1, 1); pond.position.set(-10, 0.1, 6); home.add(pond);
   for (let i = 0; i < 9; i++) {
     const a = rnd() * Math.PI * 2, r = rnd() * 3.4;
-    const pad = new Mesh(new CircleGeometry(0.45, 12), M.leaf); pad.rotation.x = -Math.PI / 2; pad.position.set(-10 + Math.cos(a) * r * 1.3, 0.06, 6 + Math.sin(a) * r); home.add(pad);
-    if (i % 3 === 0) { const fl = new Mesh(new ConeGeometry(0.18, 0.35, 6), M.lotus); fl.position.set(pad.position.x, 0.35, pad.position.z); home.add(fl); }
+    const pad = new Mesh(new CircleGeometry(0.45, 12), M.leaf); pad.rotation.x = -Math.PI / 2; pad.position.set(-10 + Math.cos(a) * r * 1.3, 0.2, 6 + Math.sin(a) * r); home.add(pad);
+    if (i % 3 === 0) { const fl = new Mesh(new ConeGeometry(0.18, 0.35, 6), M.lotus); fl.position.set(pad.position.x, 0.45, pad.position.z); home.add(fl); }
   }
   // the walking path: a strip that comes from the viewer, passes the rest area and goes on over the land
   function strip(points, width, material, y) {
@@ -201,7 +201,7 @@ function start() {
     const g = new BufferGeometry(); g.setAttribute("position", new Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
     return new Mesh(g, material);
   }
-  scene.add(strip([[-14, 90], [-9, 40], [-4, 16], [-2, 6.5], [6, -8], [2, -40], [-30, -120], [-60, -260]], 2.2, M.path, 0.03));
+  scene.add(strip([[-14, 90], [-9, 40], [-4, 16], [-2, 6.5], [6, -8], [2, -40], [-30, -120], [-60, -260]], 2.2, M.path, 0.12));
 
   // the people: B-Monks at the garden and the kitchen, walkers arriving and resting
   home.add(bmonk(4, 11, 0.4, true), bmonk(9.5, 1.2, -0.6, false), bmonk(11, 9.6, -1.2, false));
@@ -227,7 +227,7 @@ function start() {
   const pp = [];
   for (let i = 0; i < sites.length; i++) for (let j = i + 1; j < sites.length; j++) {
     const [ax, az] = sites[i], [bx, bz] = sites[j];
-    if (Math.hypot(ax - bx, az - bz) < 330) pp.push(ax, 0.3, az, bx, 0.3, bz); // neighbours only: a mesh, never spokes
+    if (Math.hypot(ax - bx, az - bz) < 330) pp.push(ax, 1.2, az, bx, 1.2, bz); // neighbours only: a mesh, never spokes
   }
   const pathGeo = new BufferGeometry(); pathGeo.setAttribute("position", new Float32BufferAttribute(pp, 3));
   const paths = new LineSegments(pathGeo, pathMat); scene.add(paths);
