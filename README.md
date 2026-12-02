@@ -9,7 +9,7 @@ Drawings of the `siliconwat.org` landing.
 ## Rebuild
 
 ```sh
-python3 -m http.server 8334 &      # measure.py reads the boards over HTTP
+python3 -m http.server 8334 --bind 127.0.0.1 &   # measure.py reads the boards over HTTP; localhost only
 python3 build-boards.py            # board.css, from the brand layer
 python3 build-landing.py           # the landing boards (L*.html) + landing.css + canvas.json
 python3 measure.py                 # each board's real height → heights.json
