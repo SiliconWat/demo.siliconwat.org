@@ -495,6 +495,104 @@ def keep(km):
     return re.sub(r"([ក-៿]+ៗ)", r'<span style="white-space:nowrap">\1</span>', km)
 
 
+def tt(en, km):
+    return '<span class="t-en">%s</span><span class="t-km" lang="km">%s</span>' % (en, keep(km))
+
+
+def proto_cards():
+    out = []
+    for c in CARDS:
+        kind, title, body, chip = c[:4]
+        # ⛔ the paper link stays inert until the food paper's new version is live (its rest-area section and Sig-8 repair)
+        go = '<span class="go">%s</span><span class="url">%s</span>' % (tt(*c[4]), c[5]) if len(c) > 4 else ""
+        out.append('<div class="card">%s<h3>%s</h3><p>%s</p><span class="chip">%s</span>%s</div>' % (spot(kind), tt(*title), tt(*body), tt(*chip), go))
+    return "".join(out)
+
+
+# ── phase 3: the prototype, ONE page that scrolls through the 3D scene (landing.html) ───────────────────────────────────
+def proto(scene_js, scene_v, css):
+    stills = [restarea_svg(label=COPY["lab1"][0]), garden_svg(label=COPY["lab2"][0]), many_svg(label=COPY["lab3"][0]), dawn_svg(label=COPY["lab4"][0])]
+
+    def beat(i, a, b, dawn=False):
+        return ('<section class="beat%s" data-beat="%d"><figure class="still">%s</figure><div class="cap"><p class="cap1">%s</p><p class="cap2">%s</p>%s</div></section>'
+                % (" dawn" if dawn else "", i, stills[i], tt(*COPY[a]), tt(*COPY[b]), '<span class="cue">%s ↓</span>' % tt(*COPY["scroll"]) if i == 0 else ""))
+    jewels = "".join('<%s class="jewel%s"%s><b>%s</b><span>%s</span></%s>' % ("a" if href else "div", " here" if here else "", ' href="%s"' % href if href else "",
+                                                                         tt(*name), tt(*where), "a" if href else "div")
+                     for name, where, href, here in JEWELS)
+    themes = "".join('<button type="button" data-theme="%s"><b>%s</b></button>' % (k, tt(en, km)) for k, en, km in
+                     zip(("system", "light", "dark"), COPY["themes"][0], COPY["themes"][1]))
+    body = ('<header class="bar"><span class="wm">Silicon Wat ℠</span><span class="hr"><span class="seg"><button type="button" data-lang="en"><b>EN</b></button>'
+            '<button type="button" data-lang="km"><b>ខ្មែរ</b></button></span><button type="button" class="icon" id="share" aria-label="Share">%s</button></span>'
+            '<div class="draft">Khmer: our draft, not yet reviewed · ភាសាខ្មែរ៖ សេចក្តីព្រាងរបស់យើង មិនទាន់បានពិនិត្យ</div></header>'
+            '<main>%s%s%s<section class="panel"><h2>%s</h2>%s</section>%s<section class="panel"><h2>%s</h2>%s<span class="about">%s →</span></section>'
+            '<footer class="panel"><p>%s</p><p>%s</p><div class="row2"><span class="who">%s</span><span class="seg">%s</span></div>'
+            '<p class="proto">%s</p></footer></main><div id="toast" hidden>%s</div>'
+            % (SHARE, beat(0, "cap1a", "cap1b"), beat(1, "cap2a", "cap2b"), beat(2, "cap3a", "cap3b"), tt(*COPY["work"]), proto_cards(),
+               beat(3, "cap4a", "cap4b", dawn=True), tt(*COPY["jewels"]), jewels, tt(*COPY["about"]), tt(*COPY["operated"]), tt(*COPY["visits"]),
+               tt(*COPY["founder"]), themes,
+               tt("A prototype on the drawings site: it charges nobody, and nothing here is built.",
+                  "គំរូសាកល្បង នៅលើគេហទំព័រគំនូរ៖ មិនគិតប្រាក់នរណាទេ ហើយគ្មានអ្វីនៅទីនេះត្រូវបានសាងសង់ទេ។"),
+               tt("Link copied", "បានចម្លងតំណ")))
+    body = body.replace("℠", '<span class="sm">℠</span>')
+    plain = re.sub(r"<[^>]+>", " ", re.sub(r"<(svg|script|style)\b.*?</\1>", " ", body, flags=re.S))
+    labels = " ".join(re.findall(r'aria-label="([^"]*)"', body))
+    for pat in BARRED + [r"ធនាគារ"]:
+        for where, text in (("text", plain), ("label", labels)):
+            assert not re.search(pat, text, re.I), "landing.html: barred %r in the %s" % (pat, where)
+    assert not re.search(r"\d\s*%|[០-៩]\s*%", plain), "landing.html: a percentage"
+    assert B.EMBLEM_SIG not in body, "landing.html: the B-Emblem path is in a Silicon Wat page"
+    js = r"""(function(){var root=document.documentElement;
+function pressed(sel,key,v){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset[key]===v))})}
+function setLang(l){root.classList.toggle('km',l==='km');root.classList.toggle('en',l!=='km');root.lang=l==='km'?'km':'en';pressed('[data-lang]','lang',l)}
+var lq=location.search.match(/[?&]lang=(en|km)\b/),l=lq?lq[1]:null;if(!l){try{l=localStorage.getItem('sw-lang')}catch(e){}}
+if(!l&&/^km\b/i.test(navigator.language||''))l='km';
+if(!l){try{l=Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Phnom_Penh'?'km':'en'}catch(e){l='en'}}
+setLang(l);
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);try{localStorage.setItem('sw-lang',b.dataset.lang)}catch(e){}dispatchEvent(new Event('resize'))})});
+function setTheme(m){root.classList.remove('t-system','t-light','t-dark');root.classList.add('t-'+m);pressed('[data-theme]','theme',m)}
+var m='system';try{m=localStorage.getItem('sw-theme')||'system'}catch(e){}
+setTheme(m);
+document.querySelectorAll('[data-theme]').forEach(function(b){b.addEventListener('click',function(){setTheme(b.dataset.theme);try{localStorage.setItem('sw-theme',b.dataset.theme)}catch(e){}})});
+document.getElementById('share').addEventListener('click',async function(){var url=location.href.split('?')[0];
+try{if(navigator.share){await navigator.share({title:document.title,url:url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);var t=document.getElementById('toast');t.hidden=false;setTimeout(function(){t.hidden=true},2200)}catch(e){window.prompt('',url)}});
+var bm=location.search.match(/[?&]beat=(\d)/);if(bm)addEventListener('load',function(){var el=document.querySelector('[data-beat="'+bm[1]+'"]');if(el)el.scrollIntoView()});
+})();"""
+    colors = json.dumps(dict((k, v) for k, v in __import__("brand").SCENE.items()))
+    return """<!doctype html>
+<html lang="en" class="en t-system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="googlebot" content="noindex,nofollow"><meta name="bingbot" content="noindex,nofollow">
+<meta name="slurp" content="noindex,nofollow"><meta name="yandex" content="noindex,nofollow">
+<title>siliconwat.org: the landing, a prototype</title>
+<meta name="description" content="Silica Wats: rest areas for those who walk, with a kitchen and a food garden. A design: none is built yet. A prototype of the siliconwat.org landing, in English and Khmer.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="demo.siliconwat.org">
+<meta property="og:title" content="siliconwat.org: the landing, a prototype">
+<meta property="og:description" content="Silica Wats: rest areas for those who walk. A design: none is built yet. Scroll through it in 3D.">
+<meta property="og:url" content="https://demo.siliconwat.org/landing.html">
+<meta property="og:image" content="https://demo.siliconwat.org/og-landing.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rest area at first light on a walking path: an open sala with a glass roof, a garden, and a walker setting out.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://demo.siliconwat.org/og-landing.png">
+<meta name="theme-color" content="@NIGHT@">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>[hidden]{display:none!important}</style>
+%s
+<style>%s</style>
+<script src="./analytics.js"></script>
+<script type="application/json" id="scene-colors">%s</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+%s
+<script>%s</script>
+<script type="module" src="%s?v=%s"></script>
+</body>
+</html>
+""" % (B.FONTS, css, colors, fill(body), js, scene_js, scene_v)
+
+
 def page(sid, render, lang, dark=False, desk=False):
     km = lang == "km"
     t = (lambda e, k: keep(k) if isinstance(k, str) else k) if km else (lambda e, k: e)
@@ -562,6 +660,14 @@ def main():
         w = DW if desk else W
         boards.append({"file": f, "page": PAGE, "title": title, "w": w, "h": hh(f, DH if desk else H), "x": x, "y": y3})
         x += w + 80
+    pcss = fill(io.open(os.path.join(HERE, "landing-proto.base.css"), encoding="utf-8").read())
+    sjs = os.path.join(HERE, "landing-scene.js")
+    if os.path.exists(sjs):
+        sv = hashlib.sha256(io.open(sjs, "rb").read()).hexdigest()[:8]
+        io.open(os.path.join(HERE, "landing.html"), "w", encoding="utf-8").write(proto("landing-scene.js", sv, pcss))
+        print("landing.html written (scene v=%s)" % sv)
+    else:
+        print("landing.html NOT written: landing-scene.js is missing; bundle it first (README)")
     canvas = {"pages": [{"id": PAGE, "name": "siliconwat.org (the landing)"}], "artboards": boards, "annotations": [],
               "launch": {"page": PAGE, "view": "canvas"}}
     io.open(os.path.join(HERE, "canvas.json"), "w", encoding="utf-8").write(json.dumps(canvas, ensure_ascii=False, indent=1))

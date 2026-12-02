@@ -54,7 +54,12 @@ _sp = _ilu.spec_from_file_location("landing", os.path.join(HERE, "build-landing.
 _SCENE = _L.fill(_L.restarea_svg(label="A rest area at dusk on a walking path: a small open sala of glass, lit from inside, with a food garden")).replace(
     'class="scene"', 'style="position:absolute;right:0;top:0;height:630px;width:auto"')
 
+_DAWN = _L.fill(_L.dawn_svg(label="A rest area at first light, a walker setting out")).replace(
+    'class="scene"', 'style="position:absolute;right:0;top:0;height:630px;width:auto"')
+
 CARDS = {
+    "og-landing.png": '<div class="inner" style="max-width:600px"><h1 style="font-size:68px">siliconwat.org</h1>'
+                      '<p style="max-width:20ch">Rest areas for those who walk. Scroll through it in 3D: a prototype, and none is built yet.</p></div>' + _DAWN,
     "og.png": '<div class="inner" style="max-width:640px"><h1 style="font-size:72px">siliconwat.org</h1>'
               '<p style="max-width:21ch">Silica Wats <span style="font-size:.55em;vertical-align:.7em">&#8480;</span>: rest areas for those who walk, with a kitchen and a food garden. '
               'A design: none is built yet.</p></div>' + _SCENE,

@@ -72,6 +72,7 @@ small{display:block;margin-top:2rem;color:var(--dim)}</style>
 <h1>demo.siliconwat.org: drawings</h1>
 <p><b>siliconwat.org, the landing.</b> Silica Wats<span style="font-size:.6em;vertical-align:.55em;line-height:0">&#8480;</span> are drawn as rest areas on the walking paths of the world, each standing on its own: a glass sala, an open-sided rest house, with its kitchen, food garden and pond, for monks and lay pilgrims who walk. B-Monk caretakers tend the garden in their own work aprons: machines, never ordained, never in a robe. A design: none is built yet. Four steps of one scroll (one rest area at dusk, the garden and the kitchen, many lights across an imagined world, first light), each on a phone in English and Khmer, one on a computer, and a dark pass. Drawn flat here; the page itself will be 3D.</p>
 <p>The icon is a placeholder: Silicon Wat's own mark is not settled. The landscape is imagined: no real place is drawn.</p>
+<a class="start" href="landing.html"><b>Start here: the siliconwat.org landing, working</b><br>Scroll through the rest areas in 3D, in English or Khmer. A prototype: it charges nobody, and none of it is built.</a>
 <a class="start" href="wall.html"><b>Every screen</b><br>Every drawing on one wall. Drag to pan, pinch to zoom, tap a screen to open it.</a>
 %s
 <small>These are drawings of a design. Nothing here is built or live, and they charge nothing. The Khmer is our own draft until a native reader approves it. Hidden from search by named crawler; shareable by link. Visits to this site are counted without cookies.</small>

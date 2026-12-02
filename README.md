@@ -19,7 +19,17 @@ python3 build-og.py && python3 build-icons.py     # the link-preview card, the i
 node scripts/check-brand.mjs       # the vendored brand layer still matches brand.lock
 ```
 
-⛔ Never hand-edit a generated file (`*.html`, `board.css`, `landing.css`, `canvas.json`, `heights.json`, the icons, `og.png`). Edit `build-boards.py`, `build-landing.py`, `board.base.css`, `landing.base.css` or `brand.py` (this surface's own colors and the placeholder icon live there, in one block).
+**The landing prototype** (`landing.html`, phase 3) scrolls one camera through a 3D scene built in code (`landing-scene.src.js`, three.js 0.187.0, every shape generated, nothing downloaded). The page is written by `build-landing.py`; the scene is bundled into `landing-scene.js` outside the repo's folder, so no `node_modules` lands here:
+
+```sh
+B=$(mktemp -d) && (cd $B && npm init -y >/dev/null && npm i three@0.187.0 esbuild@0.25)
+NODE_PATH=$B/node_modules $B/node_modules/.bin/esbuild landing-scene.src.js --bundle --minify --format=esm --target=es2020,safari16 --outfile=landing-scene.js
+python3 build-landing.py && python3 build-index.py && python3 build-og.py
+```
+
+`?debug` shows the scroll position and frame rate; `?stills` shows the four drawn stills instead of the 3D (what reduced motion, Save-Data and no WebGL2 get); `?beat=N` jumps to step N; `?lang=km` opens in Khmer.
+
+⛔ Never hand-edit a generated file (`*.html`, `board.css`, `landing.css`, `canvas.json`, `heights.json`, the icons, `og.png`, `og-landing.png`, `landing-scene.js`). Edit `build-boards.py`, `build-landing.py`, `board.base.css`, `landing.base.css` or `brand.py` (this surface's own colors and the placeholder icon live there, in one block).
 
 ## What the drawings never show
 
