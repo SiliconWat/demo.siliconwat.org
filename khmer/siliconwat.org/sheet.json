@@ -1,0 +1,555 @@
+{
+ "version": 1,
+ "surface": "siliconwat.org",
+ "title": "siliconwat.org",
+ "about": "siliconwat.org, the Silica Wats ℠ site of Silicon Wat ℠: the landing, About, and the page for an address that is not here.",
+ "about_km": "siliconwat.org គេហទំព័រ Silica Wats ℠ របស់ Silicon Wat ℠៖ ទំព័រដើម ទំព័រអំពី និងទំព័រសម្រាប់អាសយដ្ឋានដែលមិនមាន។",
+ "accent": "#c2410c",
+ "made": "2026-12-02",
+ "commit": "77d221a",
+ "groups": [
+  {
+   "name": "The landing",
+   "name_km": "ទំព័រដើម",
+   "entries": [
+    {
+     "key": "home:body.main.section1.div.p1.span1",
+     "en": "Silica Wats are rest areas for those who walk, with a kitchen and a food garden.",
+     "km": "Silica Wats គឺជាកន្លែងសម្រាកសម្រាប់អ្នកដើរ មានផ្ទះបាយ និងសួនដំណាំ។"
+    },
+    {
+     "key": "home:body.main.section1.div.p2.span1",
+     "en": "A design: none is built yet.",
+     "km": "នេះជាការរចនាប៉ុណ្ណោះ៖ មិនទាន់មានមួយណាត្រូវបានសាងសង់នៅឡើយទេ។"
+    },
+    {
+     "key": "home:body.main.section1.div.span.span1",
+     "en": "Scroll",
+     "km": "រំកិលចុះក្រោម"
+    },
+    {
+     "key": "home:body.main.section2.div.p1.span1",
+     "en": "Food grown here would be cooked here and given to anyone who comes, on the same terms for everyone.",
+     "km": "អាហារដែលដាំនៅទីនេះ នឹងត្រូវចម្អិននៅទីនេះ ហើយចែកជូនអ្នកណាក៏ដោយដែលមកដល់ ដោយលក្ខខណ្ឌដូចគ្នាសម្រាប់មនុស្សគ្រប់គ្នា។"
+    },
+    {
+     "key": "home:body.main.section2.div.p2.span1",
+     "en": "B-Monk™ caretakers would tend the garden and the kitchen: machines, never ordained, never monks of the Sangha.",
+     "km": "អ្នកថែទាំ B-Monk™ នឹងថែសួន និងផ្ទះបាយ៖ ពួកវាជាម៉ាស៊ីន មិនដែលបួស ហើយមិនមែនជាព្រះសង្ឃឡើយ។"
+    },
+    {
+     "key": "home:body.main.section3.div.p1.span1",
+     "en": "Each would govern itself and keep the same light.",
+     "km": "នីមួយៗ នឹងគ្រប់គ្រងខ្លួនឯង ហើយរក្សាពន្លឺដូចគ្នា។"
+    },
+    {
+     "key": "home:body.main.section3.div.p2.span1",
+     "en": "The walks between them would make a path.",
+     "km": "ការដើរពីកន្លែងមួយទៅកន្លែងមួយ នឹងក្លាយជាផ្លូវមួយ។"
+    },
+    {
+     "key": "home:body.main.section5.div.p1.span1",
+     "en": "Come and see.",
+     "km": "សូមមកមើលចុះ។"
+    },
+    {
+     "key": "home:body.main.section5.div.p2.span1",
+     "en": "Silicon Wat keeps one site for each of the Buddha, the Dharma and the Sangha.",
+     "km": "Silicon Wat មានគេហទំព័រមួយ សម្រាប់ព្រះពុទ្ធ ព្រះធម៌ និងព្រះសង្ឃ នីមួយៗ។"
+    },
+    {
+     "key": "home:body.div.span1",
+     "en": "Link copied",
+     "km": "បានចម្លងតំណ"
+    }
+   ]
+  },
+  {
+   "name": "The landing · What a Silica Wat would be",
+   "name_km": "ទំព័រដើម · អ្វីដែល Silica Wat មួយនឹងក្លាយជា",
+   "entries": [
+    {
+     "key": "home:body.main.section4.h2.span1",
+     "en": "What a Silica Wat would be",
+     "km": "អ្វីដែល Silica Wat មួយនឹងក្លាយជា",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section4.div1.h3.span1",
+     "en": "The sala",
+     "km": "សាលា",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section4.div1.p.span1",
+     "en": "A rest house in the old sense: shelter, food and a welcome for whoever walks, as the rest houses on Angkor's old roads once gave. Rest areas on the walking paths of the world, for monks who walk from place to place and for lay pilgrims.",
+     "km": "សាលាសម្រាកតាមន័យចាស់៖ ជម្រក អាហារ និងការស្វាគមន៍អ្នកណាក៏ដោយដែលដើរកាត់ ដូចសាលាសម្រាក នៅតាមផ្លូវបុរាណនៃសម័យអង្គរ ធ្លាប់ផ្តល់ជូន។ កន្លែងសម្រាកនៅតាមផ្លូវដើរទូទាំងពិភពលោក សម្រាប់ព្រះសង្ឃដែលនិមន្តពីកន្លែងមួយទៅកន្លែងមួយ និងសម្រាប់អ្នកធម្មយាត្រា។",
+     "note": "under “The sala”",
+     "note_km": "ក្រោម «សាលា»"
+    },
+    {
+     "key": "home:body.main.section4.div1.span.span1",
+     "en": "A design",
+     "km": "ការរចនា",
+     "note": "under “The sala”",
+     "note_km": "ក្រោម «សាលា»"
+    },
+    {
+     "key": "home:body.main.section4.div2.h3.span1",
+     "en": "The food garden",
+     "km": "សួនដំណាំ",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section4.div2.p.span1",
+     "en": "Grown on the spot, cooked in the kitchen, given to anyone at the gate, thanked after. What a garden cannot yet grow would be bought in; a meal is never sold. Anyone who wants to grow food at home could learn here.",
+     "km": "ដាំនៅនឹងកន្លែង ចម្អិននៅផ្ទះបាយ ចែកជូនអ្នកណាក៏ដោយនៅមាត់ទ្វារ ហើយអរគុណនៅពេលក្រោយ។ អ្វីដែលសួនមិនទាន់អាចដាំបាន នឹងត្រូវទិញចូល តែអាហារមិនដែលលក់ឡើយ។ អ្នកណាដែលចង់ដាំអាហារនៅផ្ទះ អាចរៀននៅទីនេះ។",
+     "note": "under “The food garden”",
+     "note_km": "ក្រោម «សួនដំណាំ»"
+    },
+    {
+     "key": "home:body.main.section4.div3.h3.span1",
+     "en": "B-Monk™ caretakers",
+     "km": "អ្នកថែទាំ B-Monk™",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section4.div3.p.span1",
+     "en": "Machines that would tend the garden, the kitchen and the rooms, in their own work aprons, never a robe. They are not ordained and take no part in any rite; the living Sangha keeps every rite. A Silica Wat would welcome and feed the monks who walk, and give them a place to rest.",
+     "km": "ម៉ាស៊ីនដែលនឹងថែសួន ផ្ទះបាយ និងបន្ទប់ ក្នុងសំលៀកបំពាក់ធ្វើការរបស់ខ្លួន មិនដែលស្លៀកស្បង់ចីវរឡើយ។ ពួកវាមិនបានបួស ហើយមិនចូលរួមក្នុងពិធីណាមួយឡើយ៖ ពិធីទាំងអស់ នៅជាកិច្ចរបស់ព្រះសង្ឃ។ Silica Wat មួយ នឹងស្វាគមន៍ ប្រគេនចង្ហាន់ និងផ្តល់កន្លែងសម្រាកដល់ព្រះសង្ឃដែលនិមន្តតាមផ្លូវ។",
+     "note": "under “B-Monk™ caretakers”",
+     "note_km": "ក្រោម «អ្នកថែទាំ B-Monk™»"
+    },
+    {
+     "key": "home:body.main.section4.div3.span.span1",
+     "en": "A design · none built",
+     "km": "ការរចនា · មិនទាន់សាងសង់",
+     "note": "under “B-Monk™ caretakers”",
+     "note_km": "ក្រោម «អ្នកថែទាំ B-Monk™»"
+    },
+    {
+     "key": "home:body.main.section4.div4.h3.span1",
+     "en": "What exists today",
+     "km": "អ្វីដែលមានថ្ងៃនេះ",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section4.div4.p.span1",
+     "en": "None is built. What exists is the design, written down and free for anyone to read. Anyone may come, and no one is asked to convert.",
+     "km": "មិនទាន់មានមួយណាត្រូវបានសាងសង់ទេ។ អ្វីដែលមាន គឺការរចនាដែលបានសរសេរទុក ហើយអ្នកណាក៏អាចអានបានដោយឥតគិតថ្លៃ។ អ្នកណាក៏អាចមកបាន ហើយគ្មាននរណាម្នាក់ត្រូវបានស្នើឲ្យប្តូរសាសនាឡើយ។",
+     "note": "under “What exists today”",
+     "note_km": "ក្រោម «អ្វីដែលមានថ្ងៃនេះ»"
+    },
+    {
+     "key": "home:body.main.section4.div4.span1.span1",
+     "en": "Written down · CC0",
+     "km": "បានសរសេរទុក · CC0",
+     "note": "under “What exists today”",
+     "note_km": "ក្រោម «អ្វីដែលមានថ្ងៃនេះ»"
+    },
+    {
+     "key": "home:body.main.section4.div4.a.span1",
+     "en": "Read the design ↗",
+     "km": "អានការរចនា ↗",
+     "note": "a link, under “What exists today”",
+     "note_km": "តំណ · ក្រោម «អ្វីដែលមានថ្ងៃនេះ»"
+    }
+   ]
+  },
+  {
+   "name": "The landing · The Three Jewels",
+   "name_km": "ទំព័រដើម · ត្រៃរតនៈ",
+   "entries": [
+    {
+     "key": "home:body.main.section6.h2.span1",
+     "en": "The Three Jewels",
+     "km": "ត្រៃរតនៈ",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "home:body.main.section6.a1.b.span1",
+     "en": "Buddha",
+     "km": "ព្រះពុទ្ធ",
+     "note": "under “The Three Jewels”",
+     "note_km": "ក្រោម «ត្រៃរតនៈ»"
+    },
+    {
+     "key": "home:body.main.section6.a2.b.span1",
+     "en": "Dharma",
+     "km": "ព្រះធម៌",
+     "note": "under “The Three Jewels”",
+     "note_km": "ក្រោម «ត្រៃរតនៈ»"
+    },
+    {
+     "key": "home:body.main.section6.div.b.span1",
+     "en": "Sangha",
+     "km": "ព្រះសង្ឃ",
+     "note": "under “The Three Jewels”",
+     "note_km": "ក្រោម «ត្រៃរតនៈ»"
+    },
+    {
+     "key": "home:body.main.section6.div.span.span1",
+     "en": "siliconwat.org · you are here",
+     "km": "siliconwat.org · អ្នកនៅទីនេះ",
+     "note": "under “The Three Jewels”",
+     "note_km": "ក្រោម «ត្រៃរតនៈ»"
+    },
+    {
+     "key": "home:body.main.section6.a3.span1",
+     "en": "About Silica Wats ℠",
+     "km": "អំពី Silica Wats ℠",
+     "note": "a link, under “The Three Jewels”",
+     "note_km": "តំណ · ក្រោម «ត្រៃរតនៈ»"
+    }
+   ]
+  },
+  {
+   "name": "The landing · the footer",
+   "name_km": "ទំព័រដើម · បាតទំព័រ",
+   "entries": [
+    {
+     "key": "home:body.main.footer.div.span2.button1.b.span1",
+     "en": "System",
+     "km": "ប្រព័ន្ធ",
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    },
+    {
+     "key": "home:body.main.footer.div.span2.button2.b.span1",
+     "en": "Light",
+     "km": "ភ្លឺ",
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    },
+    {
+     "key": "home:body.main.footer.div.span2.button3.b.span1",
+     "en": "Dark",
+     "km": "ងងឹត",
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    }
+   ]
+  },
+  {
+   "name": "About (/about)",
+   "name_km": "អំពី (/about)",
+   "entries": [
+    {
+     "key": "about:body.main.article1.header.p",
+     "en": "Rest areas for those who walk. A design: none is built yet.",
+     "km": "កន្លែងសម្រាកសម្រាប់អ្នកដើរ។ នេះជាការរចនាប៉ុណ្ណោះ៖ មិនទាន់មានមួយណាត្រូវបានសាងសង់នៅឡើយទេ។"
+    },
+    {
+     "key": "about:body.main.article1.ul.li1",
+     "en": "Buddha → siliconwat.com",
+     "km": "ព្រះពុទ្ធ → siliconwat.com"
+    },
+    {
+     "key": "about:body.main.article1.ul.li2",
+     "en": "Dharma → siliconwat.dev",
+     "km": "ព្រះធម៌ → siliconwat.dev"
+    },
+    {
+     "key": "about:body.main.article1.ul.li3",
+     "en": "Thon Ly → thonly.org, the founder's own site",
+     "km": "Thon Ly → thonly.org គេហទំព័រផ្ទាល់ខ្លួនរបស់ស្ថាបនិក"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · What a Silica Wat would be",
+   "name_km": "អំពី (/about) · Silica Wat មួយ នឹងជាអ្វី",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section1.h2",
+     "en": "What a Silica Wat would be",
+     "km": "Silica Wat មួយ នឹងជាអ្វី",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section1.p1",
+     "en": "Silicon Wat keeps one site for each of the Three Jewels: siliconwat.com for the Buddha, siliconwat.dev for the Dharma, and this one, siliconwat.org, for the Sangha, the community. Its subject is the Silica Wats: places for the community that walks.",
+     "km": "Silicon Wat មានគេហទំព័រមួយ សម្រាប់ត្រៃរតនៈនីមួយៗ៖ siliconwat.com សម្រាប់ព្រះពុទ្ធ siliconwat.dev សម្រាប់ព្រះធម៌ ហើយគេហទំព័រនេះ siliconwat.org សម្រាប់ព្រះសង្ឃ ពោលគឺសហគមន៍។ ប្រធានបទរបស់វា គឺ Silica Wats៖ ទីកន្លែងសម្រាប់សហគមន៍អ្នកដើរ។",
+     "note": "under “What a Silica Wat would be”",
+     "note_km": "ក្រោម «Silica Wat មួយ នឹងជាអ្វី»"
+    },
+    {
+     "key": "about:body.main.article1.section1.p2",
+     "en": "A Silica Wat would be a rest area on a walking path, anywhere in the world, within reach of a village. It would offer shelter, drinking water, a lamp at night and a meal. Its hall would be a sala: an open-sided rest hall under a deep roof of glass, with hammocks between the posts, beside a kitchen, a food garden and a pond. It would have no shrine, no ordination hall and no Buddha image. It would serve the road between wats, and never stand in a wat's place.",
+     "km": "Silica Wat មួយ នឹងជាកន្លែងសម្រាកនៅលើផ្លូវដើរ នៅទីណាក៏បាននៅលើពិភពលោក មិនឆ្ងាយពីភូមិមួយ។ វានឹងផ្តល់ទីជម្រក ទឹកផឹក ចង្កៀងនៅពេលយប់ និងអាហារមួយពេល។ អគាររបស់វា នឹងជាសាលា៖ សាលាសម្រាកបើកចំហជុំវិញ នៅក្រោមដំបូលកញ្ចក់ដែលលយចេញវែង មានអង្រឹងចងនៅចន្លោះសសរ នៅក្បែរផ្ទះបាយ សួនដំណាំ និងស្រះមួយ។ វានឹងគ្មានទីសក្ការៈ គ្មានព្រះវិហារសម្រាប់បំបួស និងគ្មានព្រះពុទ្ធរូបឡើយ។ វានឹងបម្រើផ្លូវនៅចន្លោះវត្ត ហើយមិនដែលនៅជំនួសវត្តណាមួយឡើយ។",
+     "note": "under “What a Silica Wat would be”",
+     "note_km": "ក្រោម «Silica Wat មួយ នឹងជាអ្វី»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · Whom it would serve",
+   "name_km": "អំពី (/about) · វានឹងបម្រើនរណា",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section2.h2",
+     "en": "Whom it would serve",
+     "km": "វានឹងបម្រើនរណា",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section2.p",
+     "en": "Whoever walks: monks who walk from place to place, and lay pilgrims. Walking in would be the whole of the welcome. No one would be asked why they walk, and no one would be asked to convert. Walkers of any faith, or of none, would be received the same way, in the spirit of the teaching's own invitation: come and see.",
+     "km": "អ្នកណាក៏ដោយដែលដើរ៖ ព្រះសង្ឃដែលនិមន្តពីកន្លែងមួយទៅកន្លែងមួយ និងអ្នកធម្មយាត្រា។ គ្រាន់តែដើរចូលមក ក៏ត្រូវបានស្វាគមន៍ហើយ។ គ្មាននរណាត្រូវបានសួរថា ហេតុអ្វីបានជាគេដើរ ហើយគ្មាននរណាត្រូវបានស្នើឲ្យប្តូរសាសនាឡើយ។ អ្នកដើរនៃជំនឿណាក៏ដោយ ឬគ្មានជំនឿ នឹងត្រូវបានទទួលដូចគ្នា តាមស្មារតីនៃការអញ្ជើញរបស់ព្រះធម៌ផ្ទាល់៖ សូមមកមើលចុះ។",
+     "note": "under “Whom it would serve”",
+     "note_km": "ក្រោម «វានឹងបម្រើនរណា»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · Who would keep it",
+   "name_km": "អំពី (/about) · នរណានឹងថែរក្សាវា",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section3.h2",
+     "en": "Who would keep it",
+     "km": "នរណានឹងថែរក្សាវា",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section3.p1",
+     "en": "B-Monk™ caretakers would grow the food, cook it, fill the water jars, light the lamps and keep the place. They are machines: not ordained, never monks of the Sangha, and they would take part in no rite. Ordination rests on an unbroken human line back to the Buddha, and nothing here changes that. They would wear their own work aprons, never a robe.",
+     "km": "អ្នកថែទាំ B-Monk™ នឹងដាំដំណាំ ចម្អិនអាហារ បំពេញពាងទឹក អុជចង្កៀង និងថែរក្សាទីកន្លែង។ ពួកវាជាម៉ាស៊ីន៖ មិនបានបួស មិនមែនជាព្រះសង្ឃឡើយ ហើយនឹងមិនចូលរួមក្នុងពិធីណាមួយឡើយ។ ការបំបួសផ្អែកលើខ្សែស្រឡាយមនុស្សដែលមិនដាច់ តាំងពីព្រះពុទ្ធមក ហើយគ្មានអ្វីនៅទីនេះផ្លាស់ប្តូររឿងនោះទេ។ ពួកវានឹងពាក់សំលៀកបំពាក់ធ្វើការរបស់ខ្លួន មិនដែលស្លៀកស្បង់ចីវរឡើយ។",
+     "note": "under “Who would keep it”",
+     "note_km": "ក្រោម «នរណានឹងថែរក្សាវា»"
+    },
+    {
+     "key": "about:body.main.article1.section3.p2",
+     "en": "A person, never a machine, would hand food to a monk. The caretakers would make the giving possible; the giving itself would stay human. A monk who stays on would walk the village's alms round, as monks always have.",
+     "km": "មនុស្ស មិនមែនម៉ាស៊ីនទេ ជាអ្នកប្រគេនចង្ហាន់ដល់ព្រះសង្ឃ។ អ្នកថែទាំធ្វើឲ្យការឲ្យទានអាចកើតមានបាន ប៉ុន្តែការឲ្យទានខ្លួនឯង នៅតែជាកិច្ចរបស់មនុស្ស។ ព្រះសង្ឃដែលគង់នៅយូរ នឹងនិមន្តបិណ្ឌបាតក្នុងភូមិ ដូចដែលព្រះសង្ឃតែងតែធ្វើ។",
+     "note": "under “Who would keep it”",
+     "note_km": "ក្រោម «នរណានឹងថែរក្សាវា»"
+    },
+    {
+     "key": "about:body.main.article1.section3.p3",
+     "en": "The living Sangha's blessing comes before any site.",
+     "km": "ការប្រទានពររបស់ព្រះសង្ឃ មកមុនទីកន្លែងណាមួយ។",
+     "note": "under “Who would keep it”",
+     "note_km": "ក្រោម «នរណានឹងថែរក្សាវា»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · Food, given",
+   "name_km": "អំពី (/about) · អាហារ ដែលបានឲ្យ",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section4.h2",
+     "en": "Food, given",
+     "km": "អាហារ ដែលបានឲ្យ",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section4.p",
+     "en": "Food grown at a Silica Wat would be cooked there and given to anyone who comes, on the same terms for everyone. A meal would never be sold. What a garden cannot yet grow would be bought in, and anyone who wants to grow food at home could learn in the garden. Thanks would come after the meal, if at all, and no gift would be weighed against another.",
+     "km": "អាហារដែលដាំនៅ Silica Wat មួយ នឹងត្រូវចម្អិននៅទីនោះ ហើយចែកជូនអ្នកណាក៏ដោយដែលមកដល់ ដោយលក្ខខណ្ឌដូចគ្នាសម្រាប់មនុស្សគ្រប់គ្នា។ អាហារមិនដែលត្រូវបានលក់ឡើយ។ អ្វីដែលសួនមិនទាន់អាចដាំបាន នឹងត្រូវទិញចូល ហើយអ្នកណាដែលចង់ដាំអាហារនៅផ្ទះ អាចរៀននៅក្នុងសួន។ ការអរគុណមកក្រោយអាហារ ប្រសិនបើមាន ហើយគ្មានអំណោយណាមួយ ត្រូវបានថ្លឹងធៀបនឹងអំណោយមួយទៀតឡើយ។",
+     "note": "under “Food, given”",
+     "note_km": "ក្រោម «អាហារ ដែលបានឲ្យ»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · An old duty",
+   "name_km": "អំពី (/about) · កាតព្វកិច្ចចាស់",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section5.h2",
+     "en": "An old duty",
+     "km": "កាតព្វកិច្ចចាស់",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section5.p",
+     "en": "Rest houses for travelers are older than any design here. In the account of the Buddha's last journey, the lay followers of a village prepare their rest hall for him and the monks walking with him: they spread the floor, set out seats and a water jar, and light an oil lamp. The rest houses along Angkor's old roads, and the pilgrims' lodgings of India, Japan and the road to Santiago, kept the same duty: shelter, food and care for the stranger. A Silica Wat would take up that duty, and nothing else. The Kingdom of Cambodia has a living, reigning royal house, which this institution honors without qualification; nothing here makes any claim touching it.",
+     "km": "សាលាសម្រាកសម្រាប់អ្នកដំណើរ មានតាំងពីមុនការរចនាណាមួយនៅទីនេះទៅទៀត។ នៅក្នុងរឿងរ៉ាវនៃដំណើរចុងក្រោយរបស់ព្រះពុទ្ធ ឧបាសកនៃភូមិមួយបានរៀបចំសាលាសម្រាករបស់ពួកគេ សម្រាប់ព្រះអង្គ និងព្រះសង្ឃដែលនិមន្តជាមួយព្រះអង្គ៖ ពួកគេក្រាលកម្រាលពេញសាលា រៀបអាសនៈ តម្កល់ក្អមទឹក និងអុជចង្កៀងប្រេង។ សាលាសម្រាកនៅតាមផ្លូវបុរាណនៃសម័យអង្គរ និងផ្ទះស្នាក់របស់អ្នកធម្មយាត្រានៅឥណ្ឌា ជប៉ុន និងនៅលើផ្លូវទៅកាន់ Santiago បានរក្សាកាតព្វកិច្ចដូចគ្នា៖ ទីជម្រក អាហារ និងការយកចិត្តទុកដាក់ចំពោះអ្នកដំណើរ។ Silica Wat មួយ នឹងទទួលយកកាតព្វកិច្ចនោះ ហើយគ្មានអ្វីផ្សេងទៀតឡើយ។ ព្រះរាជាណាចក្រកម្ពុជា មានព្រះរាជវង្សដែលកំពុងគ្រងរាជ្យ ដែលស្ថាប័ននេះគោរពដោយគ្មានលក្ខខណ្ឌ៖ គ្មានអ្វីនៅទីនេះ អះអាងអ្វីដែលពាក់ព័ន្ធនឹងព្រះរាជវង្សនោះឡើយ។",
+     "note": "under “An old duty”",
+     "note_km": "ក្រោម «កាតព្វកិច្ចចាស់»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · A path",
+   "name_km": "អំពី (/about) · ផ្លូវមួយ",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section6.h2",
+     "en": "A path",
+     "km": "ផ្លូវមួយ",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "about:body.main.article1.section6.p",
+     "en": "Rest areas in many places would make a path: each one a stop, the walks between them the way, every one lit with the same light.",
+     "km": "កន្លែងសម្រាកនៅទីកន្លែងជាច្រើន នឹងបង្កើតជាផ្លូវមួយ៖ កន្លែងនីមួយៗជាចំណត ការដើរនៅចន្លោះពួកវាជាផ្លូវ ហើយគ្រប់កន្លែងបំភ្លឺដោយពន្លឺដូចគ្នា។",
+     "note": "under “A path”",
+     "note_km": "ក្រោម «ផ្លូវមួយ»"
+    }
+   ]
+  },
+  {
+   "name": "About (/about) · What exists today",
+   "name_km": "អំពី (/about) · អ្វីដែលមានថ្ងៃនេះ",
+   "entries": [
+    {
+     "key": "about:body.main.article1.section7.p1",
+     "en": "None is built, and no date is set. How a Silica Wat would be paid for is not yet designed, and nothing on this site asks you for money.",
+     "km": "មិនទាន់មានមួយណាត្រូវបានសាងសង់ទេ ហើយមិនទាន់មានកាលបរិច្ឆេទកំណត់ឡើយ។ របៀបដែល Silica Wat មួយនឹងទទួលបានថវិកា មិនទាន់ត្រូវបានរចនានៅឡើយទេ ហើយគ្មានអ្វីនៅលើគេហទំព័រនេះ សុំប្រាក់ពីអ្នកឡើយ។",
+     "note": "under “What exists today”",
+     "note_km": "ក្រោម «អ្វីដែលមានថ្ងៃនេះ»"
+    },
+    {
+     "key": "about:body.main.article1.section7.p2",
+     "en": "What exists is the design, written down and free for anyone to read: Silica Wat as Hybrid Food Network.",
+     "km": "អ្វីដែលមាន គឺការរចនាដែលបានសរសេរទុក ហើយអ្នកណាក៏អាចអានបានដោយឥតគិតថ្លៃ (ជាភាសាអង់គ្លេស)៖ Silica Wat as Hybrid Food Network។",
+     "note": "under “What exists today”",
+     "note_km": "ក្រោម «អ្វីដែលមានថ្ងៃនេះ»"
+    }
+   ]
+  },
+  {
+   "name": "A page that is not here",
+   "name_km": "ទំព័រដែលមិនមាន",
+   "entries": [
+    {
+     "key": "404:body.main.article.header.h1.span1",
+     "en": "This page is not here.",
+     "km": "ទំព័រនេះមិនមាននៅទីនេះទេ។",
+     "note": "a heading",
+     "note_km": "ចំណងជើង"
+    },
+    {
+     "key": "404:body.main.article.header.p2.span1",
+     "en": "The address may be an old one: the site was rebuilt in December 2026.",
+     "km": "អាសយដ្ឋាននេះប្រហែលជាចាស់៖ គេហទំព័រនេះត្រូវបានកសាងឡើងវិញ នៅខែធ្នូ ឆ្នាំ២០២៦។"
+    },
+    {
+     "key": "404:body.main.article.p.a.span1",
+     "en": "Silicon Wat ℠, the landing →",
+     "km": "Silicon Wat ℠ ទំព័រដើម →",
+     "note": "a link",
+     "note_km": "តំណ"
+    }
+   ]
+  },
+  {
+   "name": "The landing's tab title and link preview (/km)",
+   "name_km": "ចំណងជើងផ្ទាំង និងការចែករំលែកតំណនៃទំព័រដើម (/km)",
+   "entries": [
+    {
+     "key": "head:title",
+     "en": "Silica Wats are rest areas for those who walk",
+     "km": "Silica Wats គឺជាកន្លែងសម្រាកសម្រាប់អ្នកដើរ",
+     "note": "the browser tab's title, and the title of a shared link",
+     "note_km": "ចំណងជើងនៅលើផ្ទាំងកម្មវិធីរុករក និងចំណងជើងពេលចែករំលែកតំណ"
+    },
+    {
+     "key": "head:desc",
+     "en": "Silica Wats are rest areas for those who walk, with a kitchen and a food garden. A design: none is built yet.",
+     "km": "Silica Wats គឺជាកន្លែងសម្រាកសម្រាប់អ្នកដើរ មានផ្ទះបាយ និងសួនដំណាំ។ នេះជាការរចនាប៉ុណ្ណោះ៖ មិនទាន់មានមួយណាត្រូវបានសាងសង់នៅឡើយទេ។",
+     "note": "the page's description in search results and link previews (not on the page)",
+     "note_km": "ការពិពណ៌នាទំព័រ ក្នុងលទ្ធផលស្វែងរក និងពេលចែករំលែកតំណ (មិនបង្ហាញលើទំព័រ)"
+    },
+    {
+     "key": "head:alt",
+     "en": "Dusk on a walking path: a small open sala of glass, lit from inside, with a kitchen, a food garden, a pond and shade trees, and a walker arriving",
+     "km": "ពេលល្ងាចលើផ្លូវដើរមួយ៖ សាលាកញ្ចក់តូចមួយ បើកចំហ មានពន្លឺនៅខាងក្នុង មានផ្ទះបាយ សួនដំណាំ ស្រះ និងដើមឈើម្លប់ ហើយមានអ្នកដើរម្នាក់កំពុងមកដល់",
+     "note": "the link preview picture's description, read aloud (not on the page)",
+     "note_km": "ការពិពណ៌នារូបភាពពេលចែករំលែកតំណ អានឮៗ (មិនបង្ហាញលើទំព័រ)"
+    }
+   ]
+  },
+  {
+   "name": "The draft notice, at the top of every page",
+   "name_km": "សេចក្តីជូនដំណឹងអំពីសេចក្តីព្រាង នៅខាងលើគ្រប់ទំព័រ",
+   "entries": [
+    {
+     "key": "draft-notice",
+     "en": "Khmer: our draft, not yet reviewed",
+     "km": "ភាសាខ្មែរ៖ សេចក្តីព្រាងរបស់យើង មិនទាន់បានពិនិត្យ",
+     "note": "under the title, on every page",
+     "note_km": "ក្រោមចំណងជើង លើគ្រប់ទំព័រ"
+    }
+   ]
+  },
+  {
+   "name": "Waiting · the footer's notices, read aloud, tab titles and link previews (shown in English until translated)",
+   "name_km": "កំពុងរង់ចាំ · សេចក្តីជូនដំណឹងនៅបាតទំព័រ អត្ថបទអានឮៗ ចំណងជើងផ្ទាំង និងការចែករំលែកតំណ (បង្ហាញជាភាសាអង់គ្លេស រហូតដល់មានការបកប្រែ)",
+   "waiting": true,
+   "entries": [
+    {
+     "key": "home:body.header.span2.button:aria-label",
+     "en": "Share",
+     "km": null,
+     "note": "read aloud by a screen reader (not shown), the header",
+     "note_km": "អានឮៗដោយកម្មវិធីអានអេក្រង់ (មិនបង្ហាញ) · ក្បាលទំព័រ"
+    },
+    {
+     "key": "home:body.main.section2.figure.svg:aria-label",
+     "en": "Under the sala's deep eaves: the kitchen, the garden beds, B-Monk caretakers at work in their aprons, and walkers with packs at the open gate",
+     "km": null,
+     "note": "read aloud by a screen reader (not shown)",
+     "note_km": "អានឮៗដោយកម្មវិធីអានអេក្រង់ (មិនបង្ហាញ)"
+    },
+    {
+     "key": "home:body.main.section3.figure.svg:aria-label",
+     "en": "An imagined world at night: plains, hills, towns and a coast, rest areas along the footpaths, each with the same light",
+     "km": null,
+     "note": "read aloud by a screen reader (not shown)",
+     "note_km": "អានឮៗដោយកម្មវិធីអានអេក្រង់ (មិនបង្ហាញ)"
+    },
+    {
+     "key": "home:body.main.section5.figure.svg:aria-label",
+     "en": "The same rest area at first light: its lamps fade as the sun comes up over the garden, and a walker sets out",
+     "km": null,
+     "note": "read aloud by a screen reader (not shown)",
+     "note_km": "អានឮៗដោយកម្មវិធីអានអេក្រង់ (មិនបង្ហាញ)"
+    },
+    {
+     "key": "home:body.main.footer.p1",
+     "en": "Operated by Thon Ly until Silicon Wat ℠ is a nonprofit · support@siliconwat.org",
+     "km": null,
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    },
+    {
+     "key": "home:body.main.footer.p2",
+     "en": "Visits are counted without cookies.",
+     "km": null,
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    },
+    {
+     "key": "home:body.main.footer.div.span1",
+     "en": "Thon Ly is the Founder · Miss Aquarius℠ Titleholder is the Reciter",
+     "km": null,
+     "note": "the footer",
+     "note_km": "បាតទំព័រ"
+    },
+    {
+     "key": "404:head.title",
+     "en": "Not found — Silica Wats ℠",
+     "km": null,
+     "note": "the browser tab's title",
+     "note_km": "ចំណងជើងនៅលើផ្ទាំងកម្មវិធីរុករក"
+    }
+   ]
+  }
+ ]
+}
